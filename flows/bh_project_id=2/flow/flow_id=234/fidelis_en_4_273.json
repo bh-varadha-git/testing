@@ -89,12 +89,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 702,
+        "pk": 706,
         "data": {
-          "flow_parameter_id": 702,
+          "flow_parameter_id": 706,
           "flow_id": 234,
-          "parameter_name": "use_valid_files_manifest",
-          "parameter_value": false,
+          "parameter_name": "archive_prefix",
+          "parameter_value": "Archive/bhargs/1-Enrollment/1-Enrollment/D0284/Batch",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -117,12 +117,96 @@
       },
       {
         "model": "FlowParameter",
+        "pk": 701,
+        "data": {
+          "flow_parameter_id": 701,
+          "flow_id": 234,
+          "parameter_name": "pipelines",
+          "parameter_value": "[{\"id\": 45, \"name\": \"fidelis_en_4\", \"pipeline_name\": \"fidelis-en-4\"}, {\"id\": 43, \"name\": \"pdalgcrpdt_273\", \"pipeline_name\": \"pdalgcrpdt_273\"}, {\"id\": 44, \"name\": \"pdalgcrpdt_1_273\", \"pipeline_name\": \"pdalgcrpdt_1_273\"}]",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
         "pk": 705,
         "data": {
           "flow_parameter_id": 705,
           "flow_id": 234,
           "parameter_name": "source_prefix",
           "parameter_value": "bhargs/1-Enrollment/1-Enrollment/D0284/Batch",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 700,
+        "data": {
+          "flow_parameter_id": 700,
+          "flow_id": 234,
+          "parameter_name": "allow_empty",
+          "parameter_value": true,
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 695,
+        "data": {
+          "flow_parameter_id": 695,
+          "flow_id": 234,
+          "parameter_name": "compute_type",
+          "parameter_value": "DATABRICKS_CLUSTER",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 704,
+        "data": {
+          "flow_parameter_id": 704,
+          "flow_id": 234,
+          "parameter_name": "bucket_name",
+          "parameter_value": "my-test-bucket",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 699,
+        "data": {
+          "flow_parameter_id": 699,
+          "flow_id": 234,
+          "parameter_name": "delete_source",
+          "parameter_value": true,
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 694,
+        "data": {
+          "flow_parameter_id": 694,
+          "flow_id": 234,
+          "parameter_name": "cloud_type",
+          "parameter_value": "databricks",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -145,12 +229,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 701,
+        "pk": 698,
         "data": {
-          "flow_parameter_id": 701,
+          "flow_parameter_id": 698,
           "flow_id": 234,
-          "parameter_name": "pipelines",
-          "parameter_value": "[{\"id\": 45, \"name\": \"fidelis_en_4\", \"pipeline_name\": \"fidelis-en-4\"}, {\"id\": 43, \"name\": \"pdalgcrpdt_273\", \"pipeline_name\": \"pdalgcrpdt_273\"}, {\"id\": 44, \"name\": \"pdalgcrpdt_1_273\", \"pipeline_name\": \"pdalgcrpdt_1_273\"}]",
+          "parameter_name": "files",
+          "parameter_value": "[{\"key\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch/P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"base_name\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"source_name\": \"pdalgcrpdt\", \"relative_key\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"size_bytes\": 3176288}, {\"key\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch/P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"base_name\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"source_name\": \"pdalgcrpdt_1\", \"relative_key\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"size_bytes\": 3176288}]",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -173,12 +257,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 698,
+        "pk": 702,
         "data": {
-          "flow_parameter_id": 698,
+          "flow_parameter_id": 702,
           "flow_id": 234,
-          "parameter_name": "files",
-          "parameter_value": "[{\"key\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch/P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"base_name\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"source_name\": \"pdalgcrpdt\", \"relative_key\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"size_bytes\": 3176288}, {\"key\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch/P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"base_name\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"source_name\": \"pdalgcrpdt_1\", \"relative_key\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"size_bytes\": 3176288}]",
+          "parameter_name": "use_valid_files_manifest",
+          "parameter_value": false,
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -214,90 +298,6 @@
         }
       },
       {
-        "model": "FlowParameter",
-        "pk": 699,
-        "data": {
-          "flow_parameter_id": 699,
-          "flow_id": 234,
-          "parameter_name": "delete_source",
-          "parameter_value": true,
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 695,
-        "data": {
-          "flow_parameter_id": 695,
-          "flow_id": 234,
-          "parameter_name": "compute_type",
-          "parameter_value": "DATABRICKS_CLUSTER",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 694,
-        "data": {
-          "flow_parameter_id": 694,
-          "flow_id": 234,
-          "parameter_name": "cloud_type",
-          "parameter_value": "databricks",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 704,
-        "data": {
-          "flow_parameter_id": 704,
-          "flow_id": 234,
-          "parameter_name": "bucket_name",
-          "parameter_value": "my-test-bucket",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 706,
-        "data": {
-          "flow_parameter_id": 706,
-          "flow_id": 234,
-          "parameter_name": "archive_prefix",
-          "parameter_value": "Archive/bhargs/1-Enrollment/1-Enrollment/D0284/Batch",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 700,
-        "data": {
-          "flow_parameter_id": 700,
-          "flow_id": 234,
-          "parameter_name": "allow_empty",
-          "parameter_value": true,
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
         "model": "FlowDefinition",
         "pk": 234,
         "data": {
@@ -325,30 +325,6 @@
               ],
               "parameters": [
                 {
-                  "key": "allow_empty",
-                  "value": true
-                },
-                {
-                  "key": "archive_prefix",
-                  "value": "Archive/bhargs/1-Enrollment/1-Enrollment/D0284/Batch"
-                },
-                {
-                  "key": "bucket_name",
-                  "value": "my-test-bucket"
-                },
-                {
-                  "key": "cloud_type",
-                  "value": "databricks"
-                },
-                {
-                  "key": "compute_type",
-                  "value": "DATABRICKS_CLUSTER"
-                },
-                {
-                  "key": "delete_source",
-                  "value": true
-                },
-                {
                   "key": "execute_in_parallel",
                   "value": false
                 },
@@ -357,32 +333,56 @@
                   "value": true
                 },
                 {
-                  "key": "files",
-                  "value": "[{\"key\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch/P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"base_name\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"source_name\": \"pdalgcrpdt\", \"relative_key\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"size_bytes\": 3176288}, {\"key\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch/P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"base_name\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"source_name\": \"pdalgcrpdt_1\", \"relative_key\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"size_bytes\": 3176288}]"
+                  "key": "use_valid_files_manifest",
+                  "value": false
                 },
                 {
                   "key": "parallelization_factor",
                   "value": 1
                 },
                 {
-                  "key": "pipelines",
-                  "value": "[{\"id\": 45, \"name\": \"fidelis_en_4\", \"pipeline_name\": \"fidelis-en-4\"}, {\"id\": 43, \"name\": \"pdalgcrpdt_273\", \"pipeline_name\": \"pdalgcrpdt_273\"}, {\"id\": 44, \"name\": \"pdalgcrpdt_1_273\", \"pipeline_name\": \"pdalgcrpdt_1_273\"}]"
+                  "key": "files",
+                  "value": "[{\"key\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch/P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"base_name\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"source_name\": \"pdalgcrpdt\", \"relative_key\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"size_bytes\": 3176288}, {\"key\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch/P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"base_name\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"source_name\": \"pdalgcrpdt_1\", \"relative_key\": \"P.D0284.ALGC26.RP.D260916.T1829195 1.xlsx\", \"size_bytes\": 3176288}]"
                 },
                 {
                   "key": "runtime_params_base_path",
                   "value": "/Workspace/Shared/runtime_params"
                 },
                 {
+                  "key": "cloud_type",
+                  "value": "databricks"
+                },
+                {
+                  "key": "delete_source",
+                  "value": true
+                },
+                {
+                  "key": "bucket_name",
+                  "value": "my-test-bucket"
+                },
+                {
+                  "key": "compute_type",
+                  "value": "DATABRICKS_CLUSTER"
+                },
+                {
+                  "key": "allow_empty",
+                  "value": true
+                },
+                {
                   "key": "source_prefix",
                   "value": "bhargs/1-Enrollment/1-Enrollment/D0284/Batch"
+                },
+                {
+                  "key": "pipelines",
+                  "value": "[{\"id\": 45, \"name\": \"fidelis_en_4\", \"pipeline_name\": \"fidelis-en-4\"}, {\"id\": 43, \"name\": \"pdalgcrpdt_273\", \"pipeline_name\": \"pdalgcrpdt_273\"}, {\"id\": 44, \"name\": \"pdalgcrpdt_1_273\", \"pipeline_name\": \"pdalgcrpdt_1_273\"}]"
                 },
                 {
                   "key": "sources",
                   "value": "[{\"source_name\": \"pdalgcrpdt\", \"prefix\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch\", \"filename_regex\": \"^P[.]D[0-9]{4}[.]ALGC[0-9]{2}[.]RP[.]D[0-9]{6}[.]T[0-9]{7} [0-9]{1}[.]xlsx$\", \"ignore_subfolders\": true, \"is_required\": true, \"min_bytes\": 10, \"min_files\": 1}, {\"source_name\": \"pdalgcrpdt_1\", \"prefix\": \"bhargs/1-Enrollment/1-Enrollment/D0284/Batch\", \"filename_regex\": \"^P[.]D[0-9]{4}[.]ALGC[0-9]{2}[.]RP[.]D[0-9]{6}[.]T[0-9]{7} [0-9]{1}[.]xlsx$\", \"ignore_subfolders\": true, \"is_required\": true, \"min_bytes\": 10, \"min_files\": 1}]"
                 },
                 {
-                  "key": "use_valid_files_manifest",
-                  "value": false
+                  "key": "archive_prefix",
+                  "value": "Archive/bhargs/1-Enrollment/1-Enrollment/D0284/Batch"
                 }
               ],
               "tasks": [
@@ -501,7 +501,11 @@
                   "batch_id": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='batch_id') }}",
                   "name": "Submit_Job",
                   "nodeId": "Submit_Job_run_pipelines_fidelis_en_4",
-                  "pool_enabled": false
+                  "pool_enabled": false,
+                  "stage_name": "landing_bronze",
+                  "run_data_intelligence": false,
+                  "di_policy_enabled": false,
+                  "di_intelligence_state": "NOT_EVALUATED"
                 },
                 {
                   "task_id": "run_pipelines_pdalgcrpdt_273",
@@ -524,7 +528,10 @@
                   "batch_id": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='batch_id') }}",
                   "name": "Submit_Job_2",
                   "nodeId": "Submit_Job_run_pipelines_pdalgcrpdt_273",
-                  "pool_enabled": false
+                  "pool_enabled": false,
+                  "run_data_intelligence": false,
+                  "di_policy_enabled": false,
+                  "di_intelligence_state": "NOT_EVALUATED"
                 },
                 {
                   "task_id": "run_pipelines_pdalgcrpdt_1_273",
@@ -547,7 +554,10 @@
                   "batch_id": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='batch_id') }}",
                   "name": "Submit_Job_3",
                   "nodeId": "Submit_Job_run_pipelines_pdalgcrpdt_1_273",
-                  "pool_enabled": false
+                  "pool_enabled": false,
+                  "run_data_intelligence": false,
+                  "di_policy_enabled": false,
+                  "di_intelligence_state": "NOT_EVALUATED"
                 },
                 {
                   "task_id": "archive_processed_files",
@@ -590,7 +600,11 @@
               "bh_environment_name": "local-databricks-sv-2",
               "cloud_provider": "databricks",
               "vault_url": "https://bh-dev-westus3-kv-key.vault.azure.net/",
-              "bh_kc_secret_url": "bh-app-local-azure-keycloak-1-v1-secrets"
+              "bh_kc_secret_url": "bh-app-local-azure-keycloak-1-v1-secrets",
+              "cloud_type": "databricks",
+              "customer_root_base": "/Workspace/Shared/codespace",
+              "pipelines_base_path": "/Workspace/Shared/codespace/pipelines",
+              "runtime_params_base_path": "/Workspace/Shared/runtime_params"
             }
           },
           "schema_id": null,

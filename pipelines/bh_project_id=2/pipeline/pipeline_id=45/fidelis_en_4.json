@@ -1,6 +1,6 @@
 {
   "created_at": "2026-11-12T09:12:25.104844Z",
-  "updated_at": "2026-11-12T09:12:25.104844Z",
+  "updated_at": "2026-12-02T11:59:56.535864Z",
   "created_by": "srinivas@bighammer.ai",
   "updated_by": "srinivas@bighammer.ai",
   "is_deleted": false,
@@ -130,7 +130,8 @@
           "maxRowsInMemory": 20,
           "excerptSize": 10
         },
-        "dependent_on": []
+        "dependent_on": [],
+        "version": "2.0.0"
       },
       {
         "name": "add_lineage_metadata_obj975",
@@ -585,7 +586,8 @@
           "maxRowsInMemory": 20,
           "excerptSize": 10
         },
-        "dependent_on": []
+        "dependent_on": [],
+        "version": "2.0.0"
       },
       {
         "name": "add_lineage_metadata_obj976",
@@ -1116,8 +1118,8 @@
     "batch_control": {
       "enabled": true,
       "feed_name": "fidelisen4",
-      "business_date": "2026-11-12",
-      "delivery_id": "fidelisen4_2026-11-12",
+      "business_date": "2026-12-02",
+      "delivery_id": "fidelisen4_2026-12-02",
       "batch_id": 1,
       "use_existing_batch_id": false,
       "validate_existing_batch": true,
@@ -1155,7 +1157,7 @@
       "atomic_commit_enabled": true,
       "group_id": 273,
       "expected_group_members": 2,
-      "group_run_id": "fidelisen4_20261112T091225Z"
+      "group_run_id": "fidelisen4_20261202T115956Z"
     }
   },
   "draft_pipeline_json": null,

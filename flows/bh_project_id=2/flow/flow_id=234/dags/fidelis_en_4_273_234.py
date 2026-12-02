@@ -21,12 +21,16 @@ with DAG(
     catchup=False,
     tags=['dev'],
     params={
+    "customer_root_base": "/Workspace/Shared/codespace",
+    "pipelines_base_path": "/Workspace/Shared/codespace/pipelines",
+    "runtime_params_base_path": "/Workspace/Shared/runtime_params",
     "bh_environment_name": "local-databricks-sv-2",
     "bh_environment_id": 4,
     "bh_kc_secret_url": "bh-app-local-azure-keycloak-1-v1-secrets",
+    "cloud_type": "databricks",
+    "cloud_provider": "databricks",
     "engine_version": "3.2.6",
-    "driver_jars": "postgresql-42.7.12.jar",
-    "customer_root_base": "s3://bh-dev-utils"
+    "driver_jars": "postgresql-42.7.12.jar"
 }
 ) as dag:
 
@@ -376,6 +380,21 @@ with DAG(
             token=token,
             catalog_api=_dq_catalog,
         )
+        from airflow_plugins.utils.intelligence_submit import apply_intelligence_snapshot_to_job_config
+        _di_catalog = _dq_catalog
+        if _di_catalog is None and params.get("run_data_intelligence"):
+            try:
+                from airflow_plugins.compute_pool.pool_client import catalog_api_from_context
+                _di_catalog = catalog_api_from_context(context)
+            except Exception as _di_exc:
+                logger.warning("Could not init catalog API for DQ intelligence snapshot: %s", _di_exc)
+        job_config = apply_intelligence_snapshot_to_job_config(
+            job_config,
+            params,
+            catalog_api=_di_catalog,
+            workspace_url=workspace_url,
+            token=token,
+        )
 
         job_config = offload_oversized_job_parameters(
             job_config, context, params, workspace_url, token
@@ -457,9 +476,11 @@ with DAG(
         "feed_name": "fidelis-en-4",
         "validate_inbound_task_id": "validate_inbound_files",
         "facts_source": "databricks",
+        "stage_name": "landing_bronze",
         "pipeline_name": "fidelis-en-4",
         "run_data_quality_rules": False,
         "dq_rules_source": "git",
+        "run_data_intelligence": False,
         "airflow_connection_id": "databricks_default",
         "pipeline_key": "fidelis_en_4",
         "bh_project_id": 2,
@@ -658,6 +679,21 @@ with DAG(
             token=token,
             catalog_api=_dq_catalog,
         )
+        from airflow_plugins.utils.intelligence_submit import apply_intelligence_snapshot_to_job_config
+        _di_catalog = _dq_catalog
+        if _di_catalog is None and params.get("run_data_intelligence"):
+            try:
+                from airflow_plugins.compute_pool.pool_client import catalog_api_from_context
+                _di_catalog = catalog_api_from_context(context)
+            except Exception as _di_exc:
+                logger.warning("Could not init catalog API for DQ intelligence snapshot: %s", _di_exc)
+        job_config = apply_intelligence_snapshot_to_job_config(
+            job_config,
+            params,
+            catalog_api=_di_catalog,
+            workspace_url=workspace_url,
+            token=token,
+        )
 
         job_config = offload_oversized_job_parameters(
             job_config, context, params, workspace_url, token
@@ -742,6 +778,7 @@ with DAG(
         "pipeline_name": "pdalgcrpdt_273",
         "run_data_quality_rules": False,
         "dq_rules_source": "git",
+        "run_data_intelligence": False,
         "airflow_connection_id": "databricks_default",
         "pipeline_key": "pdalgcrpdt_273",
         "bh_project_id": 2,
@@ -940,6 +977,21 @@ with DAG(
             token=token,
             catalog_api=_dq_catalog,
         )
+        from airflow_plugins.utils.intelligence_submit import apply_intelligence_snapshot_to_job_config
+        _di_catalog = _dq_catalog
+        if _di_catalog is None and params.get("run_data_intelligence"):
+            try:
+                from airflow_plugins.compute_pool.pool_client import catalog_api_from_context
+                _di_catalog = catalog_api_from_context(context)
+            except Exception as _di_exc:
+                logger.warning("Could not init catalog API for DQ intelligence snapshot: %s", _di_exc)
+        job_config = apply_intelligence_snapshot_to_job_config(
+            job_config,
+            params,
+            catalog_api=_di_catalog,
+            workspace_url=workspace_url,
+            token=token,
+        )
 
         job_config = offload_oversized_job_parameters(
             job_config, context, params, workspace_url, token
@@ -1024,6 +1076,7 @@ with DAG(
         "pipeline_name": "pdalgcrpdt_1_273",
         "run_data_quality_rules": False,
         "dq_rules_source": "git",
+        "run_data_intelligence": False,
         "airflow_connection_id": "databricks_default",
         "pipeline_key": "pdalgcrpdt_1_273",
         "bh_project_id": 2,
@@ -1080,48 +1133,61 @@ with DAG(
         delete_source = params.get("delete_source", True)
         allow_empty = params.get("allow_empty", True)
 
-        conn = BaseHook.get_connection(airflow_connection_id)
-        extras = conn.extra_dejson or {}
         factory_kwargs = {}
         if cloud_type == "aws":
-            if conn.login:
-                factory_kwargs["aws_access_key_id"] = conn.login
-            if conn.password:
-                factory_kwargs["aws_secret_access_key"] = conn.password
-            factory_kwargs["region"] = (
-                extras.get("region_name")
-                or extras.get("region")
-                or extras.get("aws_region")
-                or "us-east-1"
-            )
+            from airflow_plugins.compute_pool.emr import _resolve_aws_credentials
+            factory_kwargs.update(_resolve_aws_credentials(airflow_connection_id))
         elif cloud_type == "gcp":
-            if extras.get("project"):
-                factory_kwargs["project_id"] = extras.get("project")
-            elif extras.get("project_id"):
-                factory_kwargs["project_id"] = extras.get("project_id")
-            if extras.get("keyfile_dict"):
-                factory_kwargs["credentials"] = extras.get("keyfile_dict")
-            elif extras.get("key_path"):
-                factory_kwargs["credentials_path"] = extras.get("key_path")
-        elif cloud_type == "azure":
-            factory_kwargs["connection_string"] = (
-                conn.password
-                or extras.get("connection_string")
-                or extras.get("azure_storage_connection_string")
+            from airflow_plugins.compute_pool.gcp_credentials import (
+                DEFAULT_GCP_CONN_ID,
+                _resolve_gcp_credentials,
             )
-            if extras.get("account_url"):
-                factory_kwargs["account_url"] = extras.get("account_url")
+            factory_kwargs.update(
+                _resolve_gcp_credentials(airflow_connection_id or DEFAULT_GCP_CONN_ID)
+            )
+        elif cloud_type == "azure":
+            from airflow_plugins.compute_pool.azure_credentials import (
+                DEFAULT_AZURE_CONN_ID,
+                _resolve_azure_storage_credentials,
+            )
+            factory_kwargs.update(
+                _resolve_azure_storage_credentials(
+                    airflow_connection_id or DEFAULT_AZURE_CONN_ID
+                )
+            )
+            if not factory_kwargs.get("connection_string") and not factory_kwargs.get("account_url"):
+                raise ValueError(
+                    "Azure storage requires Airflow connection credentials or ambient "
+                    "AZURE_STORAGE_CONNECTION_STRING / AZURE_STORAGE_ACCOUNT_URL"
+                )
         elif cloud_type == "databricks":
-            workspace_url = (conn.host or "").rstrip("/")
-            token = conn.password
+            import os as _os
+            extras = {}
+            workspace_url = ""
+            token = ""
+            try:
+                conn = BaseHook.get_connection(airflow_connection_id)
+                workspace_url = (conn.host or "").rstrip("/")
+                token = conn.password or ""
+                extras = conn.extra_dejson or {}
+            except Exception:
+                pass
+            if not workspace_url or not token:
+                workspace_url = (
+                    (_os.environ.get("DATABRICKS_HOST") or _os.environ.get("DATABRICKS_SERVER_HOSTNAME") or "")
+                    .strip()
+                    .rstrip("/")
+                )
+                if workspace_url and not workspace_url.startswith("http"):
+                    workspace_url = f"https://{workspace_url}"
+                token = (_os.environ.get("DATABRICKS_TOKEN") or "").strip()
             if not workspace_url or not token:
                 raise ValueError(
-                    "Databricks connection must have host and password (token) for ArchiveProcessedFiles"
+                    "Databricks connection must have host and password (token), "
+                    "or set DATABRICKS_HOST/DATABRICKS_TOKEN for ArchiveProcessedFiles"
                 )
             factory_kwargs["databricks_workspace_url"] = workspace_url
             factory_kwargs["databricks_token"] = token
-            # Keep archive task aligned with compute pattern: pass Databricks
-            # secrets context to cloud-factory, let provider resolve backend creds.
             storage_backend = extras.get("storage_backend")
             if storage_backend:
                 factory_kwargs["storage_backend"] = storage_backend
@@ -1135,18 +1201,17 @@ with DAG(
             )
             if storage_secret_name:
                 factory_kwargs["storage_secret_name"] = storage_secret_name
-                # Enforce Azure Blob path when secret-based storage is requested.
                 factory_kwargs["storage_backend"] = "azure_blob"
 
             secrets_scope_name = extras.get("secrets_scope_name")
             if secrets_scope_name:
                 factory_kwargs["secrets_scope_name"] = secrets_scope_name
 
-            secrets_backend_type = extras.get("secrets_backend_type")
-            if not secrets_backend_type:
-                secrets_backend_type = "databricks"
+            secrets_backend_type = extras.get("secrets_backend_type") or "databricks"
             if secrets_backend_type:
                 factory_kwargs["secrets_backend_type"] = secrets_backend_type
+        else:
+            raise ValueError(f"Unsupported cloud_type '{cloud_type}' for ArchiveProcessedFiles storage")
 
         factory = CloudFactory(cloud_type, **factory_kwargs)
         storage = factory.get_storage(cloud_type)
