@@ -48,7 +48,7 @@ with DAG(
             'bh_project_id': 2,
             'project_name': 'local',
             'flow_tags': [{'key': 'environment', 'value': 'dev'}],
-            'flow_type': 'INGESTION',
+            'flow_type': 'DATA_PIPELINE',
             'tenant_id': 1,
             'flow_status': 'In Progress',
         }
@@ -179,7 +179,7 @@ with DAG(
             "databricks_cluster_id": cluster_id,
             "databricks_cluster_size": num_workers,
             "databricks_user_account": user_account,
-            "ingestion_group_id": None,
+            "ingestion_group_id": 293,
             "flow_id": 248
         })
         return cluster_id
@@ -461,15 +461,17 @@ with DAG(
                 "/Workspace/Shared/dev-utils/schemas"
             ]
         },
-        "ingestion_group_id": None,
+        "ingestion_group_id": 293,
         "flow_id": 248,
         "pipeline_id": "102",
         "feed_name": "op-1",
         "validate_inbound_task_id": "validate_inbound_files",
         "facts_source": "databricks",
+        "stage_name": "landing_bronze",
         "pipeline_name": "roster_20260902_293",
         "run_data_quality_rules": False,
         "dq_rules_source": "git",
+        "run_data_intelligence": False,
         "airflow_connection_id": "databricks_default",
         "pipeline_key": "roster_20260902_293",
         "bh_project_id": 2,
@@ -803,7 +805,7 @@ with DAG(
         ti.xcom_push(key="bh_audit_metadata", value={
             "databricks_cluster_id": compute_id,
             "databricks_user_account": user_account,
-            "ingestion_group_id": None,
+            "ingestion_group_id": 293,
             "flow_id": 248
         })
 
