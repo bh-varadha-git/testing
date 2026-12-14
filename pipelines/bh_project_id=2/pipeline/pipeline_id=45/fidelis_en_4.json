@@ -1,6 +1,6 @@
 {
   "created_at": "2026-11-12T09:12:25.104844Z",
-  "updated_at": "2026-12-14T11:04:05.208978Z",
+  "updated_at": "2026-12-14T11:16:41.086951Z",
   "created_by": "srinivas@bighammer.ai",
   "updated_by": "srinivas@bighammer.ai",
   "is_deleted": false,
@@ -18,8 +18,51 @@
   "bh_github_username": null,
   "pipeline_json": {
     "name": "fidelis-en-4",
+    "sources": {
+      "landing_source_pdalgcrpdt_obj975": {
+        "name": "landing_source_pdalgcrpdt_obj975",
+        "file_name": "${pdalgcrpdt}",
+        "connection": {
+          "$ref": "#/connections/landing_pdalgcrpdt_file_connection_obj975"
+        },
+        "data_src_id": 1253,
+        "source_type": "File"
+      },
+      "landing_source_pdalgcrpdt_1_obj976": {
+        "name": "landing_source_pdalgcrpdt_1_obj976",
+        "file_name": "${pdalgcrpdt_1}",
+        "connection": {
+          "$ref": "#/connections/landing_pdalgcrpdt_1_file_connection_obj976"
+        },
+        "data_src_id": 1255,
+        "source_type": "File"
+      }
+    },
+    "targets": {
+      "bronze_target_pdalgcrpdt_obj975": {
+        "name": "bronze_target_pdalgcrpdt_obj975",
+        "schema": "bronze_enrollment",
+        "load_mode": "append",
+        "connection": {
+          "$ref": "#/connections/bronze_pdalgcrpdt_db_connection_obj975"
+        },
+        "table_name": "pdalgcrpdt",
+        "data_src_id": 1254,
+        "target_type": "Relational"
+      },
+      "bronze_target_pdalgcrpdt_1_obj976": {
+        "name": "bronze_target_pdalgcrpdt_1_obj976",
+        "schema": "bronze_enrollment",
+        "load_mode": "append",
+        "connection": {
+          "$ref": "#/connections/bronze_pdalgcrpdt_1_db_connection_obj976"
+        },
+        "table_name": "pdalgcrpdt_1",
+        "data_src_id": 1256,
+        "target_type": "Relational"
+      }
+    },
     "version": "1.0.0",
-    "engine_type": "pyspark",
     "parameters": [
       {
         "key": "pdalgcrpdt",
@@ -31,111 +74,112 @@
       }
     ],
     "connections": {
-      "landing_pdalgcrpdt_file_connection_obj975": {
-        "name": "landing_pdalgcrpdt_file_connection_obj975",
-        "connection_type": "azure_blob",
-        "container_name": "my-test-bucket",
-        "file_path_prefix": "",
-        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azurebloblocal",
-        "connection_config_id": 1
-      },
       "bronze_pdalgcrpdt_db_connection_obj975": {
         "name": "bronze_pdalgcrpdt_db_connection_obj975",
-        "connection_type": "DatabricksDeltaLake",
-        "catalog": "cinqdev",
         "schema": "bronze_enrollment",
+        "catalog": "cinqdev",
         "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureunity-azuredatabrickslocal",
+        "connection_type": "DatabricksDeltaLake",
         "connection_config_id": 2
-      },
-      "landing_pdalgcrpdt_1_file_connection_obj976": {
-        "name": "landing_pdalgcrpdt_1_file_connection_obj976",
-        "connection_type": "azure_blob",
-        "container_name": "my-test-bucket",
-        "file_path_prefix": "",
-        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azurebloblocal",
-        "connection_config_id": 1
       },
       "bronze_pdalgcrpdt_1_db_connection_obj976": {
         "name": "bronze_pdalgcrpdt_1_db_connection_obj976",
-        "connection_type": "DatabricksDeltaLake",
+        "schema": "bronze_enrollment",
         "catalog": "cinqdev",
-        "schema": "bronze_enrollment",
         "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureunity-azuredatabrickslocal",
+        "connection_type": "DatabricksDeltaLake",
         "connection_config_id": 2
+      },
+      "landing_pdalgcrpdt_file_connection_obj975": {
+        "name": "landing_pdalgcrpdt_file_connection_obj975",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azurebloblocal",
+        "container_name": "my-test-bucket",
+        "connection_type": "azure_blob",
+        "file_path_prefix": "",
+        "connection_config_id": 1
+      },
+      "landing_pdalgcrpdt_1_file_connection_obj976": {
+        "name": "landing_pdalgcrpdt_1_file_connection_obj976",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azurebloblocal",
+        "container_name": "my-test-bucket",
+        "connection_type": "azure_blob",
+        "file_path_prefix": "",
+        "connection_config_id": 1
       }
     },
-    "sources": {
-      "landing_source_pdalgcrpdt_obj975": {
-        "name": "landing_source_pdalgcrpdt_obj975",
-        "source_type": "File",
-        "file_name": "${pdalgcrpdt}",
-        "connection": {
-          "$ref": "#/connections/landing_pdalgcrpdt_file_connection_obj975"
+    "description": "File to DB Ingestion V3 for pdalgcrpdt_obj975",
+    "engine_type": "pyspark",
+    "batch_control": {
+      "stages": [
+        "bronze"
+      ],
+      "enabled": true,
+      "storage": {
+        "namespace": {
+          "schema": "control",
+          "catalog": "cinqdev"
         },
-        "data_src_id": 1253
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        }
       },
-      "landing_source_pdalgcrpdt_1_obj976": {
-        "name": "landing_source_pdalgcrpdt_1_obj976",
-        "source_type": "File",
-        "file_name": "${pdalgcrpdt_1}",
-        "connection": {
-          "$ref": "#/connections/landing_pdalgcrpdt_1_file_connection_obj976"
-        },
-        "data_src_id": 1255
-      }
-    },
-    "targets": {
-      "bronze_target_pdalgcrpdt_obj975": {
-        "name": "bronze_target_pdalgcrpdt_obj975",
-        "target_type": "Relational",
-        "table_name": "pdalgcrpdt",
-        "connection": {
-          "$ref": "#/connections/bronze_pdalgcrpdt_db_connection_obj975"
-        },
-        "load_mode": "append",
-        "schema": "bronze_enrollment",
-        "data_src_id": 1254
+      "batch_id": 1,
+      "group_id": 273,
+      "feed_name": "fidelisen4",
+      "run_scope": "GROUP",
+      "delivery_id": "fidelisen4_2026-12-02",
+      "group_run_id": "fidelisen4_20261202T115956Z",
+      "business_date": "2026-12-02",
+      "seed_stage_rows": true,
+      "error_threshold_pct": 50.0,
+      "atomic_commit_enabled": true,
+      "use_existing_batch_id": false,
+      "expected_group_members": 2,
+      "validate_existing_batch": true,
+      "require_input_acceptance": true,
+      "stage_to_transformations": {
+        "bronze": [
+          "landing_read_pdalgcrpdt_obj975",
+          "add_lineage_metadata_obj975",
+          "schema_drift_guard_obj975",
+          "bronze_write_pdalgcrpdt_obj975",
+          "landing_read_pdalgcrpdt_1_obj976",
+          "add_lineage_metadata_obj976",
+          "schema_drift_guard_obj976",
+          "bronze_write_pdalgcrpdt_1_obj976"
+        ]
       },
-      "bronze_target_pdalgcrpdt_1_obj976": {
-        "name": "bronze_target_pdalgcrpdt_1_obj976",
-        "target_type": "Relational",
-        "table_name": "pdalgcrpdt_1",
-        "connection": {
-          "$ref": "#/connections/bronze_pdalgcrpdt_1_db_connection_obj976"
-        },
-        "load_mode": "append",
-        "schema": "bronze_enrollment",
-        "data_src_id": 1256
-      }
+      "auto_accept_input_on_batch_init": true,
+      "input_registry_processed_on_stage": "bronze"
     },
     "transformations": [
       {
         "name": "landing_read_pdalgcrpdt_obj975",
-        "transformation": "Reader",
         "source": {
           "$ref": "#/sources/landing_source_pdalgcrpdt_obj975"
         },
+        "version": "2.0.0",
         "file_type": "Excel",
+        "dependent_on": [],
         "read_options": {
-          "fetch_size": 10000,
-          "inferSchema": true,
+          "lineSep": "\r\n",
           "sheetName": "Overview (D0284)",
+          "useHeader": true,
+          "fetch_size": 10000,
           "sheet_name": "Overview (D0284)",
           "dataAddress": "'Overview (D0284)'!A1",
-          "useHeader": true,
-          "timestampFormat": "yyyy-MM-dd HH:mm:ss",
-          "lineSep": "\r\n",
-          "treatEmptyValuesAsNulls": true,
+          "excerptSize": 10,
+          "inferSchema": true,
           "addColorColumns": false,
           "maxRowsInMemory": 20,
-          "excerptSize": 10
+          "timestampFormat": "yyyy-MM-dd HH:mm:ss",
+          "treatEmptyValuesAsNulls": true
         },
-        "dependent_on": [],
-        "version": "2.0.0"
+        "transformation": "Reader"
       },
       {
         "name": "add_lineage_metadata_obj975",
-        "transformation": "Expression",
         "dependent_on": [
           "landing_read_pdalgcrpdt_obj975"
         ],
@@ -174,23 +218,48 @@
           },
           {
             "name": "batch_id",
-            "expression": "batch_ids"
+            "expression": "batch_id"
           }
-        ]
+        ],
+        "transformation": "Expression"
       },
       {
         "name": "schema_drift_guard_obj975",
-        "transformation": "SchemaDriftGuard",
+        "version": "1.0.0",
+        "dataset_id": "pdalgcrpdt",
+        "detect_only": false,
+        "engine_type": "pyspark",
         "dependent_on": [
           "add_lineage_metadata_obj975"
         ],
-        "schema_version": "v1",
+        "drift_policy": {
+          "new_column": "rescue",
+          "type_mismatch_optional": "rescue",
+          "type_mismatch_required": "quarantine_record",
+          "missing_optional_column": "accept",
+          "missing_required_column": "fail_batch"
+        },
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
         "rescued_column": "_rescued_data",
-        "raw_record_column": "_raw_record",
-        "detect_only": false,
-        "persist_quarantine_to_control": true,
-        "version": "1.0.0",
-        "engine_type": "pyspark",
+        "schema_version": "v1",
+        "transformation": "SchemaDriftGuard",
         "expected_schema": [
           {
             "name": "beneficiary_mbi_id",
@@ -451,70 +520,52 @@
             "is_required": false
           }
         ],
-        "ignore_columns": [
-          "_raw_record",
-          "_rescued_data",
-          "batch_id",
-          "corrupt_record",
-          "created_ts",
-          "dq_failed_rules",
-          "feed_name",
-          "file_date",
-          "ingest_day",
-          "ingest_month",
-          "ingest_ts",
-          "ingest_year",
-          "ingestion_ts",
-          "source_file_name",
-          "source_row_number",
-          "updated_ts"
-        ],
-        "dataset_id": "pdalgcrpdt",
-        "drift_policy": {
-          "new_column": "rescue",
-          "missing_required_column": "fail_batch",
-          "missing_optional_column": "accept",
-          "type_mismatch_required": "quarantine_record",
-          "type_mismatch_optional": "rescue"
-        }
+        "raw_record_column": "_raw_record",
+        "persist_quarantine_to_control": true
       },
       {
         "name": "bronze_write_pdalgcrpdt_obj975",
-        "transformation": "Writer",
-        "dependent_on": [
-          "schema_drift_guard_obj975"
-        ],
         "target": {
           "$ref": "#/targets/bronze_target_pdalgcrpdt_obj975"
         },
+        "dependent_on": [
+          "schema_drift_guard_obj975"
+        ],
         "write_options": {
-          "truncate": false,
-          "cascadeTruncate": false,
-          "refreshKrb5Config": false,
           "encrypt": "false",
-          "trustServerCertificate": "false",
+          "truncate": false,
           "partitionBy": [
             "ingest_year",
             "ingest_month",
             "ingest_day",
             "batch_id"
-          ]
-        }
+          ],
+          "cascadeTruncate": false,
+          "refreshKrb5Config": false,
+          "trustServerCertificate": "false"
+        },
+        "transformation": "Writer"
       },
       {
         "name": "landing_read_pdalgcrpdt_1_obj976",
-        "transformation": "Reader",
         "source": {
           "$ref": "#/sources/landing_source_pdalgcrpdt_1_obj976"
         },
+        "version": "2.0.0",
         "file_type": "Excel",
+        "dependent_on": [],
         "read_options": {
-          "fetch_size": 10000,
-          "inferSchema": true,
+          "lineSep": "\r\n",
           "sheetName": "Monthly Data",
+          "useHeader": false,
+          "fetch_size": 10000,
           "sheet_name": "Monthly Data",
           "dataAddress": "'Monthly Data'!A3",
-          "useHeader": false,
+          "excerptSize": 10,
+          "inferSchema": true,
+          "addColorColumns": false,
+          "maxRowsInMemory": 20,
+          "timestampFormat": "yyyy-MM-dd HH:mm:ss",
           "columnNamesOverride": [
             "beneficiary_mbi",
             "beneficiary_date_of_birth",
@@ -579,19 +630,12 @@
             "2026_12_01_supp_insurance",
             "2026_12_01_alignment_status"
           ],
-          "timestampFormat": "yyyy-MM-dd HH:mm:ss",
-          "lineSep": "\r\n",
-          "treatEmptyValuesAsNulls": true,
-          "addColorColumns": false,
-          "maxRowsInMemory": 20,
-          "excerptSize": 10
+          "treatEmptyValuesAsNulls": true
         },
-        "dependent_on": [],
-        "version": "2.0.0"
+        "transformation": "Reader"
       },
       {
         "name": "add_lineage_metadata_obj976",
-        "transformation": "Expression",
         "dependent_on": [
           "landing_read_pdalgcrpdt_1_obj976"
         ],
@@ -632,21 +676,46 @@
             "name": "batch_id",
             "expression": "batch_id"
           }
-        ]
+        ],
+        "transformation": "Expression"
       },
       {
         "name": "schema_drift_guard_obj976",
-        "transformation": "SchemaDriftGuard",
+        "version": "1.0.0",
+        "dataset_id": "pdalgcrpdt_1",
+        "detect_only": false,
+        "engine_type": "pyspark",
         "dependent_on": [
           "add_lineage_metadata_obj976"
         ],
-        "schema_version": "v1",
+        "drift_policy": {
+          "new_column": "rescue",
+          "type_mismatch_optional": "rescue",
+          "type_mismatch_required": "quarantine_record",
+          "missing_optional_column": "accept",
+          "missing_required_column": "fail_batch"
+        },
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
         "rescued_column": "_rescued_data",
-        "raw_record_column": "_raw_record",
-        "detect_only": false,
-        "persist_quarantine_to_control": true,
-        "version": "1.0.0",
-        "engine_type": "pyspark",
+        "schema_version": "v1",
+        "transformation": "SchemaDriftGuard",
         "expected_schema": [
           {
             "name": "beneficiary_mbi",
@@ -1063,102 +1132,33 @@
             "is_required": false
           }
         ],
-        "ignore_columns": [
-          "_raw_record",
-          "_rescued_data",
-          "batch_id",
-          "corrupt_record",
-          "created_ts",
-          "dq_failed_rules",
-          "feed_name",
-          "file_date",
-          "ingest_day",
-          "ingest_month",
-          "ingest_ts",
-          "ingest_year",
-          "ingestion_ts",
-          "source_file_name",
-          "source_row_number",
-          "updated_ts"
-        ],
-        "dataset_id": "pdalgcrpdt_1",
-        "drift_policy": {
-          "new_column": "rescue",
-          "missing_required_column": "fail_batch",
-          "missing_optional_column": "accept",
-          "type_mismatch_required": "quarantine_record",
-          "type_mismatch_optional": "rescue"
-        }
+        "raw_record_column": "_raw_record",
+        "persist_quarantine_to_control": true
       },
       {
         "name": "bronze_write_pdalgcrpdt_1_obj976",
-        "transformation": "Writer",
-        "dependent_on": [
-          "schema_drift_guard_obj976"
-        ],
         "target": {
           "$ref": "#/targets/bronze_target_pdalgcrpdt_1_obj976"
         },
+        "dependent_on": [
+          "schema_drift_guard_obj976"
+        ],
         "write_options": {
-          "truncate": false,
-          "cascadeTruncate": false,
-          "refreshKrb5Config": false,
           "encrypt": "false",
-          "trustServerCertificate": "false",
+          "truncate": false,
           "partitionBy": [
             "ingest_year",
             "ingest_month",
             "ingest_day",
             "batch_id"
-          ]
-        }
-      }
-    ],
-    "description": "File to DB Ingestion V3 for pdalgcrpdt_obj975",
-    "batch_control": {
-      "enabled": true,
-      "feed_name": "fidelisen4",
-      "business_date": "2026-12-02",
-      "delivery_id": "fidelisen4_2026-12-02",
-      "batch_id": 1,
-      "use_existing_batch_id": false,
-      "validate_existing_batch": true,
-      "require_input_acceptance": true,
-      "auto_accept_input_on_batch_init": true,
-      "input_registry_processed_on_stage": "bronze",
-      "seed_stage_rows": true,
-      "stages": [
-        "bronze"
-      ],
-      "storage": {
-        "connection": {
-          "name": "control_delta",
-          "connection_type": "DatabricksDeltaLake"
+          ],
+          "cascadeTruncate": false,
+          "refreshKrb5Config": false,
+          "trustServerCertificate": "false"
         },
-        "namespace": {
-          "catalog": "cinqdev",
-          "schema": "control"
-        }
-      },
-      "stage_to_transformations": {
-        "bronze": [
-          "landing_read_pdalgcrpdt_obj975",
-          "add_lineage_metadata_obj975",
-          "schema_drift_guard_obj975",
-          "bronze_write_pdalgcrpdt_obj975",
-          "landing_read_pdalgcrpdt_1_obj976",
-          "add_lineage_metadata_obj976",
-          "schema_drift_guard_obj976",
-          "bronze_write_pdalgcrpdt_1_obj976"
-        ]
-      },
-      "error_threshold_pct": 50.0,
-      "run_scope": "GROUP",
-      "atomic_commit_enabled": true,
-      "group_id": 273,
-      "expected_group_members": 2,
-      "group_run_id": "fidelisen4_20261202T115956Z"
-    }
+        "transformation": "Writer"
+      }
+    ]
   },
   "draft_pipeline_json": {
     "name": "fidelis-en-4",
