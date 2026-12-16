@@ -294,142 +294,125 @@
           "flow_definition_id": 263,
           "flow_id": 270,
           "flow_json": {
-            "flowJson": {
-              "$schema": "https://json-schema.org/draft-07/schema#",
-              "name": "local2_331",
-              "flow_name": "local2_331",
-              "flow_id": 270,
-              "flow_key": "local2_331",
-              "flow_type": "INGESTION",
-              "description": "local2",
-              "version": "1.0.0",
-              "project_id": 2,
-              "project_name": "local",
-              "cron_expression": null,
-              "tenant_id": 1,
-              "flow_tags": [
-                {
-                  "key": "environment",
-                  "value": "dev"
-                }
-              ],
-              "parameters": [
-                {
-                  "key": "customer_root_base",
-                  "value": "/Workspace/Shared/codespace"
+            "$schema": "https://json-schema.org/draft-07/schema#",
+            "name": "local2_331",
+            "flow_name": "local2_331",
+            "flow_id": 270,
+            "flow_key": "local2_331",
+            "flow_type": "INGESTION",
+            "description": "local2",
+            "version": "1.0.0",
+            "project_id": 2,
+            "project_name": "local",
+            "cron_expression": null,
+            "tenant_id": 1,
+            "flow_tags": [
+              {
+                "key": "environment",
+                "value": "dev"
+              }
+            ],
+            "parameters": [],
+            "tasks": [
+              {
+                "task_id": "prepare_db_ingest",
+                "type": "PrepareDbIngest",
+                "depends_on": [],
+                "feed_name": "local2",
+                "input_key": "ops_sim.table1",
+                "watermark_enabled": false,
+                "timestamp_column": "<<timestamp_column>>",
+                "incremental_operator": ">",
+                "control_catalog": "cinqdev",
+                "control_schema": "control"
+              },
+              {
+                "task_id": "create_compute",
+                "type": "CreateCompute",
+                "depends_on": [
+                  "prepare_db_ingest"
+                ],
+                "cluster_name": "local-dev",
+                "compute_config": {
+                  "ttu_base_url": "http://transformation-utils:15003",
+                  "compute_config_name": "local-dev"
                 },
-                {
-                  "key": "pipelines_base_path",
-                  "value": "/Workspace/Shared/codespace/pipelines"
+                "cloud_type": "local",
+                "compute_type": "TTU",
+                "airflow_connection_id": "databricks_default",
+                "output_variables": [
+                  {
+                    "id": "compute_id",
+                    "label": "Cluster / job identifier",
+                    "xcom_key": "return_value"
+                  }
+                ],
+                "name": "Create_Compute",
+                "nodeId": "create_compute_create_compute"
+              },
+              {
+                "task_id": "run_pipelines_table1_331",
+                "type": "SubmitJob",
+                "depends_on": [
+                  "create_compute"
+                ],
+                "bh_project_name": "local",
+                "pipeline_key": "table1_331",
+                "pipeline_name": "table1_331",
+                "pipeline_id": 198,
+                "compute_binding": {
+                  "source_task_id": "create_compute",
+                  "source_output_id": "compute_id"
                 },
-                {
-                  "key": "runtime_params_base_path",
-                  "value": "/Workspace/Shared/runtime_params"
-                }
-              ],
-              "tasks": [
-                {
-                  "task_id": "prepare_db_ingest",
-                  "type": "PrepareDbIngest",
-                  "depends_on": [],
-                  "feed_name": "local2",
-                  "input_key": "ops_sim.table1",
-                  "watermark_enabled": false,
-                  "timestamp_column": "<<timestamp_column>>",
-                  "incremental_operator": ">",
-                  "control_catalog": "cinqdev",
-                  "control_schema": "control",
-                  "cloud_type": "databricks"
+                "compute_type": "TTU",
+                "cloud_type": "local",
+                "airflow_connection_id": "databricks_default",
+                "batch_id": "{{ task_instance.xcom_pull(task_ids='prepare_db_ingest', key='batch_id') }}",
+                "name": "Submit_Job",
+                "nodeId": "Submit_Job_run_pipelines_table1_331"
+              },
+              {
+                "task_id": "finalize_db_ingest",
+                "type": "FinalizeDbIngest",
+                "depends_on": [
+                  "run_pipelines_table1_331"
+                ],
+                "feed_name": "local2",
+                "input_key": "ops_sim.table1",
+                "batch_id": "{{ task_instance.xcom_pull(task_ids='prepare_db_ingest', key='batch_id') }}",
+                "watermark_enabled": false,
+                "new_watermark_ts": "<<new_watermark_ts>>",
+                "control_catalog": "cinqdev",
+                "control_schema": "control"
+              },
+              {
+                "task_id": "delete_compute",
+                "type": "DeleteCompute",
+                "depends_on": [
+                  "finalize_db_ingest"
+                ],
+                "cloud_type": "local",
+                "compute_type": "TTU",
+                "airflow_connection_id": "databricks_default",
+                "compute_binding": {
+                  "source_task_id": "create_compute",
+                  "source_output_id": "compute_id"
                 },
-                {
-                  "task_id": "create_compute",
-                  "type": "CreateCompute",
-                  "depends_on": [
-                    "prepare_db_ingest"
-                  ],
-                  "cluster_name": "local-dev",
-                  "compute_config": {
-                    "ttu_base_url": "http://transformation-utils:15003",
-                    "compute_config_name": "local-dev"
-                  },
-                  "cloud_type": "local",
-                  "compute_type": "TTU",
-                  "airflow_connection_id": "databricks_default",
-                  "output_variables": [
-                    {
-                      "id": "compute_id",
-                      "label": "Cluster / job identifier",
-                      "xcom_key": "return_value"
-                    }
-                  ],
-                  "name": "Create_Compute",
-                  "nodeId": "create_compute_create_compute"
-                },
-                {
-                  "task_id": "run_pipelines_table1_331",
-                  "type": "SubmitJob",
-                  "depends_on": [
-                    "create_compute"
-                  ],
-                  "bh_project_name": "local",
-                  "pipeline_key": "table1_331",
-                  "pipeline_name": "table1_331",
-                  "pipeline_id": 198,
-                  "compute_binding": {
-                    "source_task_id": "create_compute",
-                    "source_output_id": "compute_id"
-                  },
-                  "compute_type": "TTU",
-                  "cloud_type": "local",
-                  "airflow_connection_id": "databricks_default",
-                  "batch_id": "{{ task_instance.xcom_pull(task_ids='prepare_db_ingest', key='batch_id') }}",
-                  "name": "Submit_Job",
-                  "nodeId": "Submit_Job_run_pipelines_table1_331"
-                },
-                {
-                  "task_id": "finalize_db_ingest",
-                  "type": "FinalizeDbIngest",
-                  "depends_on": [
-                    "run_pipelines_table1_331"
-                  ],
-                  "feed_name": "local2",
-                  "input_key": "ops_sim.table1",
-                  "batch_id": "{{ task_instance.xcom_pull(task_ids='prepare_db_ingest', key='batch_id') }}",
-                  "watermark_enabled": false,
-                  "new_watermark_ts": "<<new_watermark_ts>>",
-                  "control_catalog": "cinqdev",
-                  "control_schema": "control",
-                  "cloud_type": "databricks"
-                },
-                {
-                  "task_id": "delete_compute",
-                  "type": "DeleteCompute",
-                  "depends_on": [
-                    "finalize_db_ingest"
-                  ],
-                  "cloud_type": "local",
-                  "compute_type": "TTU",
-                  "airflow_connection_id": "databricks_default",
-                  "compute_binding": {
-                    "source_task_id": "create_compute",
-                    "source_output_id": "compute_id"
-                  },
-                  "name": "Delete_Compute",
-                  "nodeId": "delete_compute_delete_compute"
-                }
-              ],
-              "bh_environment_id": 15,
-              "customer_root_base": "/Workspace/Shared/codespace",
-              "pipelines_base_path": "/Workspace/Shared/codespace/pipelines",
-              "runtime_params_base_path": "/Workspace/Shared/runtime_params",
-              "cloud_type": "local",
-              "cloud_provider": "databricks"
-            }
+                "name": "Delete_Compute",
+                "nodeId": "delete_compute_delete_compute"
+              }
+            ],
+            "bh_environment_id": 15,
+            "customer_root_base": "/Workspace/Shared/codespace",
+            "pipelines_base_path": "/Workspace/Shared/codespace/pipelines",
+            "runtime_params_base_path": "/Workspace/Shared/runtime_params",
+            "cloud_type": "local",
+            "cloud_provider": "databricks"
           },
           "schema_id": null,
           "dag_code": "\nfrom airflow import DAG\nfrom datetime import datetime, timedelta\nfrom airflow_plugins.dag_task_definitions.common_task import CommonTask\nfrom airflow_plugins.dag_task_definitions.lineage_task import LineageTask\nimport airflow_plugins.dag_task_definitions.feed_control_callbacks as feed_control_callbacks\n\ncommon_task = CommonTask(dag_id='local2_331_270', dag_params={})\nlineage_task = LineageTask(dag_id='local2_331_270', dag_params={})\n\ndefault_args = {\n    'owner': 'bh',\n    'start_date': datetime.now() - timedelta(days=1),\n    'retries': 0\n}\n\nwith DAG(\n    dag_id='local2_331_270',\n    default_args=default_args,\n    schedule=None,\n    catchup=False,\n    tags=['dev'],\n    params={\n    \"customer_root_base\": \"/Workspace/Shared/codespace\",\n    \"pipelines_base_path\": \"/Workspace/Shared/codespace/pipelines\",\n    \"runtime_params_base_path\": \"/Workspace/Shared/runtime_params\",\n    \"bh_environment_name\": \"local-dev\",\n    \"bh_environment_id\": 15,\n    \"bh_kc_secret_url\": \"bh-app-local-local-keycloak-15-v1-secrets\",\n    \"cloud_type\": \"local\",\n    \"cloud_provider\": \"databricks\",\n    \"engine_version\": \"3.2.6\",\n    \"driver_jars\": \"postgresql-42.7.12.jar\"\n}\n) as dag:\n\n\n    from airflow.operators.python import PythonOperator\n    start_flow_task = PythonOperator(\n        task_id='start_flow_task',\n        python_callable=common_task.start_dag_task,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        params = {\n            'flow_id': 270,\n            'flow_name': 'local2_331',\n            'flow_key': 'local2_331',\n            'bh_project_id': 2,\n            'project_name': 'local',\n            'flow_tags': [{'key': 'environment', 'value': 'dev'}],\n            'flow_type': 'DATA_PIPELINE',\n            'tenant_id': 1,\n            'flow_status': 'In Progress',\n        }\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.feed_control.db_ingest.prepare_task import (\n        prepare_db_ingest,\n    )\n\n    _prepare_params = {\n        \"feed_name\": \"local2\",\n        \"input_key\": \"ops_sim.table1\",\n        \"watermark_enabled\": False,\n        \"watermark_name\": \"incremental\",\n        \"watermark_type\": \"TIMESTAMP\",\n        \"timestamp_column\": \"<<timestamp_column>>\",\n        \"incremental_operator\": \">\",\n        \"lookback_interval\": \"\",\n        \"watermark_ts_column\": \"load_ts\",\n        \"feed_key_column\": \"feed_name\",\n        \"watermark_None_sentinel\": \"1901-01-01 00:00:00\",\n        \"control_catalog\": \"cinqdev\",\n        \"control_schema\": \"control\",\n        \"feed_id\": \"local2\"\n    }\n    prepare_db_ingest = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='prepare_db_ingest',\n        python_callable=prepare_db_ingest,\n        params=_prepare_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n\n    from airflow.operators.empty import EmptyOperator\n\n    create_compute = EmptyOperator(\n        task_id='create_compute',\n        # Local TTU: no cluster create in the DAG\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.local_ttu import submit_job_to_local_ttu\n\n    _local_ttu_params = {\n        \"compute_id\": \"local-ttu\",\n        \"job_config\": {\n            \"pipeline_id\": 198\n        }\n    }\n    run_pipelines_table1_331 = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='run_pipelines_table1_331',\n        python_callable=submit_job_to_local_ttu,\n        params=_local_ttu_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.feed_control.db_ingest.finalize_task import (\n        finalize_db_ingest,\n    )\n\n    _finalize_params = {\n        \"feed_name\": \"local2\",\n        \"input_key\": \"ops_sim.table1\",\n        \"watermark_enabled\": False,\n        \"watermark_name\": \"incremental\",\n        \"watermark_type\": \"TIMESTAMP\",\n        \"watermark_ts_column\": \"load_ts\",\n        \"feed_key_column\": \"feed_name\",\n        \"control_catalog\": \"cinqdev\",\n        \"control_schema\": \"control\",\n        \"batch_id\": \"{{ task_instance.xcom_pull(task_ids='prepare_db_ingest', key='batch_id') }}\",\n        \"new_watermark_ts\": \"<<new_watermark_ts>>\"\n    }\n    finalize_db_ingest = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='finalize_db_ingest',\n        python_callable=finalize_db_ingest,\n        params=_finalize_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n\n    from airflow.operators.empty import EmptyOperator\n\n    delete_compute = EmptyOperator(\n        task_id='delete_compute',\n        # Local TTU: no cluster teardown in the DAG\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    end_flow_task = PythonOperator(\n        task_id='end_flow_task',\n        pre_execute=common_task.pre_execute_callback,\n        python_callable=common_task.end_dag_task,\n        on_success_callback=common_task.flow_success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    start_flow_task >> prepare_db_ingest\n    prepare_db_ingest >> create_compute\n    create_compute >> run_pipelines_table1_331\n    run_pipelines_table1_331 >> finalize_db_ingest\n    finalize_db_ingest >> delete_compute\n    create_compute >> delete_compute\n    delete_compute >> end_flow_task\n",
-          "dag_flow_json_hash": "b63533c3850049a29a8165201f6d28b12608a5d501f6969b19d8f632f2843e25",
-          "dag_generated_at": "2026-12-16 10:23:02.926963+00:00",
+          "dag_flow_json_hash": "c0cc43d110e2af0946f31e37bba6657e677da03e70c292eca8b118e23cc39521",
+          "dag_generated_at": "2026-12-16 10:27:41.690538+00:00",
           "dag_generation_error": null,
           "tenant_id": 1,
           "is_deleted": false,
