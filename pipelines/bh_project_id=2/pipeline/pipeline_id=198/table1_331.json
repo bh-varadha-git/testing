@@ -1,0 +1,317 @@
+{
+  "created_at": "2026-12-16T09:48:03.449624Z",
+  "updated_at": "2026-12-16T10:24:50.607301Z",
+  "created_by": "srinivas@bighammer.ai",
+  "updated_by": "srinivas@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 198,
+  "pipeline_name": "table1_331",
+  "pipeline_key": "table1_331",
+  "bh_project_id": 2,
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "local",
+  "bh_github_username": "bh-varadha-git",
+  "pipeline_json": {
+    "name": "table1_331",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [
+      {
+        "key": "batch_id",
+        "value": "0"
+      }
+    ],
+    "connections": {
+      "localpostgres": {
+        "name": "localpostgres",
+        "connection_type": "PostgreSQL",
+        "version": "2.0.0",
+        "auth_type": "password",
+        "ssl_mode": "prefer",
+        "host": "catalog-db",
+        "database": "bighammer_db",
+        "schema": "ops_sim",
+        "port": 5432,
+        "secret_name": "bh-postgres-localpostgres",
+        "connection_config_id": 305
+      },
+      "bronze_table2_db_connection": {
+        "name": "bronze_table2_db_connection",
+        "connection_type": "PostgreSQL",
+        "version": "2.0.0",
+        "auth_type": "password",
+        "ssl_mode": "prefer",
+        "host": "catalog-db",
+        "database": "bighammer_db",
+        "schema": "ops_sim",
+        "port": 5432,
+        "secret_name": "bh-postgres-localpostgres",
+        "connection_config_id": 305
+      }
+    },
+    "sources": {
+      "read_source_source": {
+        "name": "read_source_source",
+        "source_type": "Relational",
+        "table_name": "table1",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "data_src_id": 1512
+      }
+    },
+    "targets": {
+      "bronze_target_table2": {
+        "name": "bronze_target_table2",
+        "target_type": "Relational",
+        "table_name": "table2",
+        "connection": {
+          "$ref": "#/connections/bronze_table2_db_connection"
+        },
+        "load_mode": "append",
+        "schema": "ops_sim",
+        "data_src_id": 1512
+      }
+    },
+    "transformations": [
+      {
+        "name": "read_source",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/read_source_source"
+        },
+        "read_options": {},
+        "sql_override": "SELECT * FROM ops_sim.table1",
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata",
+        "transformation": "Expression",
+        "dependent_on": [
+          "read_source"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'local2'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "version": "1.0.0",
+        "engine_type": "pyspark",
+        "expected_schema": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "amount",
+            "type": "decimal(38,10)",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "batch_id",
+            "type": "long",
+            "nullable": true,
+            "is_required": false
+          }
+        ],
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
+        "dataset_id": "table2",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_table2",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_table2"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      }
+    ],
+    "description": "DB Ingestion Medallion for table1_331",
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "local2",
+      "business_date": "2026-12-16",
+      "delivery_id": "table2_2026-12-16",
+      "batch_id": 1,
+      "use_existing_batch_id": false,
+      "validate_existing_batch": true,
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "input_registry_processed_on_stage": "bronze",
+      "seed_stage_rows": true,
+      "stages": [
+        "bronze"
+      ],
+      "storage": {
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        },
+        "namespace": {
+          "catalog": "cinqdev",
+          "schema": "control"
+        }
+      },
+      "stage_to_transformations": {
+        "bronze": [
+          "read_source",
+          "add_lineage_metadata",
+          "schema_drift_guard",
+          "bronze_write_table2"
+        ]
+      },
+      "error_threshold_pct": 50.0
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "design",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
