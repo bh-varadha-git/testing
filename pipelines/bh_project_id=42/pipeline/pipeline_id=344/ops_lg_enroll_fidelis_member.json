@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-20T08:45:46.953310Z",
-  "updated_at": "2026-12-20T15:46:34.202216Z",
+  "updated_at": "2026-12-20T15:59:15.981412Z",
   "created_by": "local@bighammer.ai",
   "updated_by": "local@bighammer.ai",
   "is_deleted": false,
@@ -2902,7 +2902,7 @@
           },
           {
             "name": "date_of_birth",
-            "expression": "CAST(member_dob_src_1 AS DATE)"
+            "expression": "CAST(member_dobb_src_1 AS DATE)"
           },
           {
             "name": "gender",
