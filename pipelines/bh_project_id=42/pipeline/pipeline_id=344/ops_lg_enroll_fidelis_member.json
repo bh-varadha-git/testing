@@ -1,0 +1,6987 @@
+{
+  "created_at": "2026-12-20T08:45:46.953310Z",
+  "updated_at": "2026-12-20T15:46:34.202216Z",
+  "created_by": "local@bighammer.ai",
+  "updated_by": "local@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 344,
+  "pipeline_name": "ops_lg_enroll_fidelis_member",
+  "pipeline_key": "ops_lg_enroll_fidelis_member",
+  "bh_project_id": 42,
+  "notes": null,
+  "tags": {
+    "ops_data_rca": true
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": null,
+  "bh_github_username": null,
+  "pipeline_json": {
+    "mode": "ENGINE",
+    "name": "ops_lg_enroll_fidelis_member",
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "sources": {
+      "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026": {
+        "name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
+        "fields": [
+          "vbp_id",
+          "medicaid_id",
+          "member_id",
+          "product",
+          "member_first_name",
+          "member_last_name",
+          "member_dob",
+          "member_age",
+          "member_sex",
+          "member_language",
+          "member_race",
+          "member_address_line_1",
+          "member_address_line_2",
+          "member_city",
+          "member_state",
+          "member_zip_code",
+          "member_phone_number",
+          "member_email",
+          "guardian_name",
+          "guardian_phone_number",
+          "guardian_email",
+          "tin",
+          "group_name",
+          "provider_id",
+          "provider_npi",
+          "provider_name",
+          "ep_assignment_flag",
+          "last_awv_date",
+          "in_care_management_with_fidelis",
+          "harp_eligible",
+          "health_homes_enrolled",
+          "health_home_status",
+          "health_home_start_date",
+          "health_homes_plus_eligible",
+          "high_need_status",
+          "pcp_assignment_type",
+          "member_status",
+          "primary_coverage_not_with_fidelis",
+          "primary_coverage_payor",
+          "recertification_start_date",
+          "recertification_end_date",
+          "coverage_end_date",
+          "recertification_source",
+          "enrollment_date",
+          "corrupt_record",
+          "batch_id",
+          "feed_name",
+          "ingest_ts",
+          "ingest_year",
+          "ingest_month",
+          "ingest_day"
+        ],
+        "schema": [
+          {
+            "name": "vbp_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "medicaid_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_first_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_last_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_dob",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_age",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_sex",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_language",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_race",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "member_address_line_1",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_address_line_2",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "member_city",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_state",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_zip_code",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_phone_number",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_email",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_phone_number",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_email",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "tin",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "group_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_npi",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ep_assignment_flag",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "last_awv_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "in_care_management_with_fidelis",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "harp_eligible",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_homes_enrolled",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_home_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_home_start_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_homes_plus_eligible",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "high_need_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "pcp_assignment_type",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "primary_coverage_not_with_fidelis",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "primary_coverage_payor",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_start_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_end_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "coverage_end_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_source",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "enrollment_date",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          }
+        ],
+        "db_schema": "ops_lg_enroll",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "table_name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
+        "data_src_id": 1321,
+        "source_type": "Relational",
+        "catalog": "",
+        "catalog_name": ""
+      }
+    },
+    "targets": {
+      "member": {
+        "name": "member",
+        "fields": [
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "first_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "last_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "middle_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "suffix",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "date_of_birth",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "gender",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "race",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "ethnicity",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "language",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "location",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "care_management_program",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "last_contact",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "dual_status_code",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "death_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_creation_date",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "secure_id",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "dnc",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "guardian_first_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "guardian_last_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "guardian_phone_number",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "guardian_email",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id_type",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "first_name",
+            "last_name",
+            "middle_name",
+            "suffix",
+            "date_of_birth",
+            "gender",
+            "race",
+            "ethnicity",
+            "language",
+            "location",
+            "care_management_program",
+            "last_contact",
+            "dual_status_code",
+            "death_date",
+            "dnc",
+            "guardian_first_name",
+            "guardian_last_name",
+            "guardian_phone_number",
+            "guardian_email",
+            "source_system_id_type",
+            "member_payor"
+          ]
+        },
+        "table_name": "member",
+        "data_src_id": 1275,
+        "target_type": "Relational",
+        "process_deletes": false,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_emails": {
+        "name": "member_emails",
+        "fields": [
+          {
+            "name": "email_type",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "email_address",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "can_contact",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "email_type",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "email_address",
+            "can_contact",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_emails",
+        "data_src_id": 1277,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_phones": {
+        "name": "member_phones",
+        "fields": [
+          {
+            "name": "phone_type",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "phone_number",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "country_code",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "can_contact",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "phone_type",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "phone_number",
+            "country_code",
+            "can_contact",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_phones",
+        "data_src_id": 1280,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_practice": {
+        "name": "member_practice",
+        "fields": [
+          {
+            "name": "member_group",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "tin",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "ccn",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "ccn_type",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "tin_market",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "tin_submarket",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "pay_to_zip",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "lob",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "practice_start_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "practice_end_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "member_group",
+          "tin",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "ccn",
+            "ccn_type",
+            "tin_market",
+            "tin_submarket",
+            "pay_to_zip",
+            "lob",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_practice",
+        "data_src_id": 1281,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_provider": {
+        "name": "member_provider",
+        "fields": [
+          {
+            "name": "pcp_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "pcp_npi",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "pay_to_zip",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "lob",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "provider_start_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "provider_end_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "pcp_npi",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "member_payor",
+            "pcp_name",
+            "pay_to_zip",
+            "lob"
+          ]
+        },
+        "table_name": "member_provider",
+        "data_src_id": 1282,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_addresses": {
+        "name": "member_addresses",
+        "fields": [
+          {
+            "name": "address_type",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "address1",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "address2",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "city",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "zip",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "region",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "can_contact",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "county",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "county_ssa",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "county_fips",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "zip4",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_zip4",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "address_type",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "address1",
+            "address2",
+            "city",
+            "state",
+            "zip",
+            "region",
+            "can_contact",
+            "county",
+            "county_ssa",
+            "county_fips",
+            "zip4",
+            "is_zip4",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_addresses",
+        "data_src_id": 1272,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_insurance": {
+        "name": "member_insurance",
+        "fields": [
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "insurance_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "insurance_type",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "source_system_id",
+          "insurance_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "insurance_type",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_insurance",
+        "data_src_id": 1279,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_source_system_id": {
+        "name": "member_source_system_id",
+        "fields": [
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "source_id_value",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "source_id_type",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "source_system_id",
+          "source_id_value",
+          "source_id_type",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "member_payor"
+          ]
+        },
+        "table_name": "member_source_system_id",
+        "data_src_id": 1284,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_enrollment_segments": {
+        "name": "member_enrollment_segments",
+        "fields": [
+          {
+            "name": "member_plan",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "add_reason",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "control_number",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "control_number_pbp",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "lob",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "enrollment_start_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "enrollment_end_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "member_plan",
+          "source_system_id",
+          "source_system",
+          "member_payor"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "add_reason",
+            "control_number",
+            "control_number_pbp",
+            "lob"
+          ]
+        },
+        "table_name": "member_enrollment_segments",
+        "data_src_id": 1278,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      }
+    },
+    "version": "1.0.0",
+    "parameters": [],
+    "connections": {
+      "localpostgres": {
+        "name": "localpostgres",
+        "connection_name": "postgres",
+        "connection_type": "PostgreSQL",
+        "connection_config_id": 305,
+        "database": "bighammer_db",
+        "schema": "ops_lg_enroll",
+        "source_type": "postgres",
+        "secret_name": "bh-postgres-localpostgres",
+        "host": "catalog-db",
+        "port": "5432"
+      }
+    },
+    "description": "Requirement Pipeline",
+    "engine_type": "pyspark",
+    "target_prep": {
+      "member": "member_rename",
+      "member_emails": "member_emails_rename",
+      "member_phones": "member_phones_rename",
+      "member_practice": "member_practice_rename",
+      "member_provider": "member_provider_rename",
+      "member_addresses": "member_addresses_rename",
+      "member_insurance": "member_insurance_rename",
+      "member_source_system_id": "member_source_system_id_rename",
+      "member_enrollment_segments": "member_enrollment_segments_rename"
+    },
+    "batch_control": {
+      "stages": [
+        "silver_raw"
+      ],
+      "enabled": true,
+      "storage": {
+        "namespace": {
+          "schema": "control",
+          "catalog": "cinqdev"
+        },
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        }
+      },
+      "feed_name": "excelingestionenrollmenttestv1",
+      "seed_stage_rows": true,
+      "require_input_acceptance": true,
+      "stage_to_transformations": {
+        "silver_raw": [
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_MaxBatchExpr",
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_IngestFilter",
+          "filter_nursing_home",
+          "sort_for_dedup",
+          "dedup_members",
+          "member_name_parser",
+          "guardian_name_parser",
+          "address_parser_step",
+          "member_rename",
+          "member_addresses_rename",
+          "filter_phones",
+          "member_phones_rename",
+          "filter_emails",
+          "member_emails_rename",
+          "member_enrollment_segments_rename",
+          "member_provider_rename",
+          "member_practice_rename",
+          "member_source_system_id_rename",
+          "member_insurance_rename",
+          "member_final",
+          "member",
+          "member_addresses_final",
+          "member_addresses",
+          "member_phones_final",
+          "member_phones",
+          "member_emails_final",
+          "member_emails",
+          "member_enrollment_segments_final",
+          "member_enrollment_segments",
+          "member_provider_final",
+          "member_provider",
+          "member_practice_final",
+          "member_practice",
+          "member_source_system_id_final",
+          "member_source_system_id",
+          "member_insurance_final",
+          "member_insurance"
+        ]
+      },
+      "auto_accept_input_on_batch_init": true
+    },
+    "transformations": [
+      {
+        "name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
+        "schema": [
+          {
+            "name": "vbp_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "medicaid_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_first_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_last_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_dob",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_age",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_sex",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_language",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_race",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "member_address_line_1",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_address_line_2",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "member_city",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_state",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_zip_code",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_phone_number",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_email",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_phone_number",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_email",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "tin",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "group_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_npi",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ep_assignment_flag",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "last_awv_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "in_care_management_with_fidelis",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "harp_eligible",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_homes_enrolled",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_home_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_home_start_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_homes_plus_eligible",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "high_need_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "pcp_assignment_type",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "primary_coverage_not_with_fidelis",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "primary_coverage_payor",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_start_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_end_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "coverage_end_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_source",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "enrollment_date",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          }
+        ],
+        "source": {
+          "$ref": "#/sources/safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026"
+        },
+        "dependent_on": [],
+        "read_options": {},
+        "rename_columns": {
+          "tin": "tin_src_1",
+          "vbp_id": "vbp_id_src_1",
+          "product": "product_src_1",
+          "batch_id": "batch_id_src_1",
+          "feed_name": "feed_name_src_1",
+          "ingest_ts": "ingest_ts_src_1",
+          "member_id": "member_id_src_1",
+          "group_name": "group_name_src_1",
+          "ingest_day": "ingest_day_src_1",
+          "member_age": "member_age_src_1",
+          "member_dob": "member_dob_src_1",
+          "member_sex": "member_sex_src_1",
+          "ingest_year": "ingest_year_src_1",
+          "medicaid_id": "medicaid_id_src_1",
+          "member_city": "member_city_src_1",
+          "member_race": "member_race_src_1",
+          "provider_id": "provider_id_src_1",
+          "ingest_month": "ingest_month_src_1",
+          "member_email": "member_email_src_1",
+          "member_state": "member_state_src_1",
+          "provider_npi": "provider_npi_src_1",
+          "guardian_name": "guardian_name_src_1",
+          "harp_eligible": "harp_eligible_src_1",
+          "last_awv_date": "last_awv_date_src_1",
+          "member_status": "member_status_src_1",
+          "provider_name": "provider_name_src_1",
+          "corrupt_record": "corrupt_record_src_1",
+          "guardian_email": "guardian_email_src_1",
+          "enrollment_date": "enrollment_date_src_1",
+          "member_language": "member_language_src_1",
+          "member_zip_code": "member_zip_code_src_1",
+          "high_need_status": "high_need_status_src_1",
+          "member_last_name": "member_last_name_src_1",
+          "coverage_end_date": "coverage_end_date_src_1",
+          "member_first_name": "member_first_name_src_1",
+          "ep_assignment_flag": "ep_assignment_flag_src_1",
+          "health_home_status": "health_home_status_src_1",
+          "member_phone_number": "member_phone_number_src_1",
+          "pcp_assignment_type": "pcp_assignment_type_src_1",
+          "guardian_phone_number": "guardian_phone_number_src_1",
+          "health_homes_enrolled": "health_homes_enrolled_src_1",
+          "member_address_line_1": "member_address_line_1_src_1",
+          "member_address_line_2": "member_address_line_2_src_1",
+          "health_home_start_date": "health_home_start_date_src_1",
+          "primary_coverage_payor": "primary_coverage_payor_src_1",
+          "recertification_source": "recertification_source_src_1",
+          "recertification_end_date": "recertification_end_date_src_1",
+          "health_homes_plus_eligible": "health_homes_plus_eligible_src_1",
+          "recertification_start_date": "recertification_start_date_src_1",
+          "in_care_management_with_fidelis": "in_care_management_with_fidelis_src_1",
+          "primary_coverage_not_with_fidelis": "primary_coverage_not_with_fidelis_src_1"
+        },
+        "transformation": "Reader"
+      },
+      {
+        "name": "member",
+        "target": {
+          "$ref": "#/targets/member"
+        },
+        "dependent_on": [
+          "member_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_addresses",
+        "target": {
+          "$ref": "#/targets/member_addresses"
+        },
+        "dependent_on": [
+          "member_addresses_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_phones",
+        "target": {
+          "$ref": "#/targets/member_phones"
+        },
+        "dependent_on": [
+          "member_phones_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_emails",
+        "target": {
+          "$ref": "#/targets/member_emails"
+        },
+        "dependent_on": [
+          "member_emails_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_enrollment_segments",
+        "target": {
+          "$ref": "#/targets/member_enrollment_segments"
+        },
+        "dependent_on": [
+          "member_enrollment_segments_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_provider",
+        "target": {
+          "$ref": "#/targets/member_provider"
+        },
+        "dependent_on": [
+          "member_provider_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_practice",
+        "target": {
+          "$ref": "#/targets/member_practice"
+        },
+        "dependent_on": [
+          "member_practice_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_source_system_id",
+        "target": {
+          "$ref": "#/targets/member_source_system_id"
+        },
+        "dependent_on": [
+          "member_source_system_id_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_insurance",
+        "target": {
+          "$ref": "#/targets/member_insurance"
+        },
+        "dependent_on": [
+          "member_insurance_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_final",
+        "dependent_on": [
+          "member_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "ethnicity",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "care_management_program",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "dual_status_code",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "death_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "secure_id",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "source_system_id",
+          "first_name",
+          "last_name",
+          "middle_name",
+          "suffix",
+          "date_of_birth",
+          "gender",
+          "race",
+          "ethnicity",
+          "language",
+          "location",
+          "care_management_program",
+          "last_contact",
+          "dual_status_code",
+          "death_date",
+          "record_creation_date",
+          "secure_id",
+          "dnc",
+          "guardian_first_name",
+          "guardian_last_name",
+          "guardian_phone_number",
+          "guardian_email",
+          "is_active",
+          "record_hash",
+          "source_system_id_type",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_addresses_final",
+        "dependent_on": [
+          "member_addresses_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "county",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "county_ssa",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "county_fips",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "address_type",
+          "address1",
+          "address2",
+          "city",
+          "state",
+          "zip",
+          "region",
+          "can_contact",
+          "county",
+          "county_ssa",
+          "county_fips",
+          "zip4",
+          "is_zip4",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_phones_final",
+        "dependent_on": [
+          "member_phones_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "phone_type",
+          "phone_number",
+          "country_code",
+          "can_contact",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_emails_final",
+        "dependent_on": [
+          "member_emails_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "email_type",
+          "source_system_id",
+          "email_address",
+          "can_contact",
+          "is_active",
+          "record_hash",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_enrollment_segments_final",
+        "dependent_on": [
+          "member_enrollment_segments_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "add_reason",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "enrollment_start_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "enrollment_end_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "member_plan",
+          "add_reason",
+          "control_number",
+          "control_number_pbp",
+          "lob",
+          "enrollment_start_date",
+          "enrollment_end_date",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_provider_final",
+        "dependent_on": [
+          "member_provider_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "pay_to_zip",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "provider_start_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "provider_end_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "pcp_name",
+          "pcp_npi",
+          "pay_to_zip",
+          "lob",
+          "provider_start_date",
+          "provider_end_date",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_practice_final",
+        "dependent_on": [
+          "member_practice_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "ccn",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "ccn_type",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "pay_to_zip",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "practice_start_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "practice_end_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "member_group",
+          "tin",
+          "ccn",
+          "ccn_type",
+          "tin_market",
+          "tin_submarket",
+          "pay_to_zip",
+          "lob",
+          "practice_start_date",
+          "practice_end_date",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "member_payor",
+          "feed_name",
+          "source_system",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_source_system_id_final",
+        "dependent_on": [
+          "member_source_system_id_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "source_system_id",
+          "source_id_value",
+          "source_id_type",
+          "is_active",
+          "record_hash",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_insurance_final",
+        "dependent_on": [
+          "member_insurance_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "source_system_id",
+          "insurance_id",
+          "insurance_type",
+          "is_active",
+          "record_hash",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_MaxBatchExpr",
+        "dependent_on": [
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026"
+        ],
+        "derived_fields": [
+          {
+            "name": "max_batch_id",
+            "expression": "max(batch_id_src_1) OVER ()"
+          }
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_IngestFilter",
+        "condition": "batch_id_src_1 = max_batch_id AND (corrupt_record_src_1 IS NULL OR corrupt_record_src_1 = '')",
+        "dependent_on": [
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_MaxBatchExpr"
+        ],
+        "transformation": "Filter"
+      },
+      {
+        "name": "filter_nursing_home",
+        "condition": "UPPER(TRIM(product_src_1)) NOT IN ('NURSING HOME')",
+        "dependent_on": [
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_IngestFilter"
+        ],
+        "transformation": "Filter"
+      },
+      {
+        "name": "sort_for_dedup",
+        "dependent_on": [
+          "filter_nursing_home"
+        ],
+        "sort_columns": [
+          {
+            "order": "asc",
+            "column": "vbp_id_src_1"
+          },
+          {
+            "order": "asc",
+            "column": "member_id_src_1"
+          },
+          {
+            "order": "asc",
+            "column": "member_dob_src_1"
+          },
+          {
+            "order": "desc",
+            "column": "ingest_ts_src_1"
+          }
+        ],
+        "transformation": "Sorter"
+      },
+      {
+        "keep": "first",
+        "name": "dedup_members",
+        "dedup_by": [
+          "vbp_id_src_1",
+          "member_id_src_1",
+          "member_dob_src_1"
+        ],
+        "order_by": [
+          {
+            "order": "desc",
+            "column": "ingest_ts_src_1"
+          }
+        ],
+        "dependent_on": [
+          "sort_for_dedup"
+        ],
+        "transformation": "Deduplicator"
+      },
+      {
+        "name": "member_name_parser",
+        "dependent_on": [
+          "dedup_members"
+        ],
+        "derived_fields": [
+          {
+            "parameters": {
+              "input_fields": [
+                "member_first_name_src_1",
+                "member_last_name_src_1"
+              ],
+              "output_fields": [
+                "_unused_title",
+                "parsed_member_first_name",
+                "parsed_member_middle_name",
+                "parsed_member_last_name",
+                "parsed_member_suffix",
+                "_unused_nickname"
+              ]
+            },
+            "function_name": "name_parser"
+          }
+        ],
+        "transformation": "Mapper"
+      },
+      {
+        "name": "guardian_name_parser",
+        "dependent_on": [
+          "member_name_parser"
+        ],
+        "derived_fields": [
+          {
+            "parameters": {
+              "input_fields": [
+                "guardian_name_src_1"
+              ],
+              "output_fields": [
+                "_unused_gtitle",
+                "parsed_guardian_first_name",
+                "parsed_guardian_middle_name",
+                "parsed_guardian_last_name",
+                "parsed_guardian_suffix",
+                "_unused_gnickname"
+              ]
+            },
+            "function_name": "name_parser"
+          }
+        ],
+        "transformation": "Mapper"
+      },
+      {
+        "name": "address_parser_step",
+        "dependent_on": [
+          "guardian_name_parser"
+        ],
+        "derived_fields": [
+          {
+            "parameters": {
+              "input_fields": [
+                "member_address_line_1_src_1",
+                "member_address_line_2_src_1",
+                "member_city_src_1",
+                "member_state_src_1",
+                "member_zip_code_src_1"
+              ],
+              "output_fields": [
+                "parsed_address_number",
+                "parsed_street_predir",
+                "parsed_address1",
+                "parsed_street_suffix",
+                "parsed_street_postdir",
+                "parsed_unit_type",
+                "parsed_unit_number",
+                "parsed_city",
+                "parsed_state",
+                "parsed_zip5",
+                "parsed_zip4",
+                "parsed_zip_code",
+                "parsed_line1",
+                "parsed_line2",
+                "parsed_address_type"
+              ]
+            },
+            "function_name": "address_parser"
+          }
+        ],
+        "transformation": "Mapper"
+      },
+      {
+        "name": "member_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "first_name",
+            "expression": "UPPER(parsed_member_first_name)"
+          },
+          {
+            "name": "last_name",
+            "expression": "UPPER(parsed_member_last_name)"
+          },
+          {
+            "name": "middle_name",
+            "expression": "UPPER(parsed_member_middle_name)"
+          },
+          {
+            "name": "suffix",
+            "expression": "UPPER(parsed_member_suffix)"
+          },
+          {
+            "name": "date_of_birth",
+            "expression": "CAST(member_dob_src_1 AS DATE)"
+          },
+          {
+            "name": "gender",
+            "expression": "CASE WHEN UPPER(TRIM(member_sex_src_1)) = 'M' THEN 'MALE' WHEN UPPER(TRIM(member_sex_src_1)) = 'F' THEN 'FEMALE' ELSE NULL END"
+          },
+          {
+            "name": "location",
+            "expression": "CONCAT(TRIM(member_city_src_1), ', ', TRIM(member_state_src_1), ' ', TRIM(member_zip_code_src_1))"
+          },
+          {
+            "name": "last_contact",
+            "expression": "CAST(last_awv_date_src_1 AS TIMESTAMP)"
+          },
+          {
+            "name": "record_creation_date",
+            "expression": "CURRENT_TIMESTAMP()"
+          },
+          {
+            "name": "dnc",
+            "expression": "FALSE"
+          },
+          {
+            "name": "guardian_first_name",
+            "expression": "UPPER(parsed_guardian_first_name)"
+          },
+          {
+            "name": "guardian_last_name",
+            "expression": "UPPER(parsed_guardian_last_name)"
+          },
+          {
+            "name": "source_system_id_type",
+            "expression": "'MEMBERID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id",
+          "member_race_src_1": "race",
+          "guardian_email_src_1": "guardian_email",
+          "member_language_src_1": "language",
+          "guardian_phone_number_src_1": "guardian_phone_number"
+        },
+        "select_columns": [
+          "source_system_id",
+          "first_name",
+          "last_name",
+          "middle_name",
+          "suffix",
+          "date_of_birth",
+          "gender",
+          "race",
+          "language",
+          "location",
+          "last_contact",
+          "record_creation_date",
+          "dnc",
+          "guardian_first_name",
+          "guardian_last_name",
+          "guardian_phone_number",
+          "guardian_email",
+          "source_system_id_type",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_addresses_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "address_type",
+            "expression": "'HOME'"
+          },
+          {
+            "name": "address1",
+            "expression": "UPPER(parsed_address1)"
+          },
+          {
+            "name": "address2",
+            "expression": "UPPER(parsed_line2)"
+          },
+          {
+            "name": "city",
+            "expression": "UPPER(parsed_city)"
+          },
+          {
+            "name": "state",
+            "expression": "UPPER(parsed_state)"
+          },
+          {
+            "name": "zip",
+            "expression": "LEFT(REGEXP_REPLACE(CAST(member_zip_code_src_1 AS STRING), '[^0-9]', ''), 5)"
+          },
+          {
+            "name": "region",
+            "expression": "'NORTHEAST'"
+          },
+          {
+            "name": "can_contact",
+            "expression": "TRUE"
+          },
+          {
+            "name": "zip4",
+            "expression": "CASE WHEN LENGTH(REGEXP_REPLACE(CAST(member_zip_code_src_1 AS STRING), '[^0-9]', '')) >= 9 THEN RIGHT(REGEXP_REPLACE(CAST(member_zip_code_src_1 AS STRING), '[^0-9]', ''), 4) ELSE CAST(NULL AS STRING) END"
+          },
+          {
+            "name": "is_zip4",
+            "expression": "CASE WHEN LENGTH(REGEXP_REPLACE(CAST(member_zip_code_src_1 AS STRING), '[^0-9]', '')) >= 9 THEN 'true' ELSE 'false' END"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "address_type",
+          "address1",
+          "address2",
+          "city",
+          "state",
+          "zip",
+          "region",
+          "can_contact",
+          "zip4",
+          "is_zip4",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "filter_phones",
+        "condition": "member_phone_number_src_1 IS NOT NULL AND TRIM(member_phone_number_src_1) <> '' AND TRIM(member_phone_number_src_1) <> '--'",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "transformation": "Filter"
+      },
+      {
+        "name": "member_phones_rename",
+        "dependent_on": [
+          "filter_phones"
+        ],
+        "derived_fields": [
+          {
+            "name": "phone_type",
+            "expression": "'HOME'"
+          },
+          {
+            "name": "phone_number",
+            "expression": "CASE WHEN LENGTH(REGEXP_REPLACE(member_phone_number_src_1, '[^0-9]', '')) = 11 AND LEFT(REGEXP_REPLACE(member_phone_number_src_1, '[^0-9]', ''), 1) = '1' THEN RIGHT(REGEXP_REPLACE(member_phone_number_src_1, '[^0-9]', ''), 10) ELSE REGEXP_REPLACE(member_phone_number_src_1, '[^0-9]', '') END"
+          },
+          {
+            "name": "country_code",
+            "expression": "'+1'"
+          },
+          {
+            "name": "can_contact",
+            "expression": "TRUE"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "phone_type",
+          "phone_number",
+          "country_code",
+          "can_contact",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "filter_emails",
+        "condition": "member_email_src_1 IS NOT NULL AND TRIM(member_email_src_1) <> '' AND TRIM(member_email_src_1) <> '--'",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "transformation": "Filter"
+      },
+      {
+        "name": "member_emails_rename",
+        "dependent_on": [
+          "filter_emails"
+        ],
+        "derived_fields": [
+          {
+            "name": "email_type",
+            "expression": "'PRIMARY'"
+          },
+          {
+            "name": "email_address",
+            "expression": "LOWER(TRIM(member_email_src_1))"
+          },
+          {
+            "name": "can_contact",
+            "expression": "TRUE"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "email_type",
+          "source_system_id",
+          "email_address",
+          "can_contact",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_enrollment_segments_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "member_plan",
+            "expression": "UPPER(TRIM(product_src_1))"
+          },
+          {
+            "name": "lob",
+            "expression": "'MEDICAID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id",
+          "primary_coverage_payor_src_1": "control_number_pbp",
+          "primary_coverage_not_with_fidelis_src_1": "control_number"
+        },
+        "select_columns": [
+          "member_plan",
+          "control_number",
+          "control_number_pbp",
+          "lob",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_provider_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "pcp_name",
+            "expression": "UPPER(TRIM(provider_name_src_1))"
+          },
+          {
+            "name": "lob",
+            "expression": "'MEDICAID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id",
+          "provider_npi_src_1": "pcp_npi"
+        },
+        "select_columns": [
+          "pcp_name",
+          "pcp_npi",
+          "lob",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_practice_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "member_group",
+            "expression": "UPPER(TRIM(group_name_src_1))"
+          },
+          {
+            "name": "tin_market",
+            "expression": "'NY'"
+          },
+          {
+            "name": "tin_submarket",
+            "expression": "'DOWNSTATE'"
+          },
+          {
+            "name": "lob",
+            "expression": "'MEDICAID'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "tin_src_1": "tin",
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "member_group",
+          "tin",
+          "tin_market",
+          "tin_submarket",
+          "lob",
+          "source_system_id",
+          "member_payor",
+          "feed_name",
+          "source_system",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_source_system_id_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "source_id_value",
+            "expression": "member_id_src_1"
+          },
+          {
+            "name": "source_id_type",
+            "expression": "'FIDELIS ID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "source_system_id",
+          "source_id_value",
+          "source_id_type",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_insurance_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "insurance_type",
+            "expression": "'MEDICAID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id",
+          "medicaid_id_src_1": "insurance_id"
+        },
+        "select_columns": [
+          "source_system_id",
+          "insurance_id",
+          "insurance_type",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      }
+    ]
+  },
+  "draft_pipeline_json": {
+    "mode": "ENGINE",
+    "name": "ops_lg_enroll_fidelis_member",
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "sources": {
+      "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026": {
+        "name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
+        "fields": [
+          "vbp_id",
+          "medicaid_id",
+          "member_id",
+          "product",
+          "member_first_name",
+          "member_last_name",
+          "member_dob",
+          "member_age",
+          "member_sex",
+          "member_language",
+          "member_race",
+          "member_address_line_1",
+          "member_address_line_2",
+          "member_city",
+          "member_state",
+          "member_zip_code",
+          "member_phone_number",
+          "member_email",
+          "guardian_name",
+          "guardian_phone_number",
+          "guardian_email",
+          "tin",
+          "group_name",
+          "provider_id",
+          "provider_npi",
+          "provider_name",
+          "ep_assignment_flag",
+          "last_awv_date",
+          "in_care_management_with_fidelis",
+          "harp_eligible",
+          "health_homes_enrolled",
+          "health_home_status",
+          "health_home_start_date",
+          "health_homes_plus_eligible",
+          "high_need_status",
+          "pcp_assignment_type",
+          "member_status",
+          "primary_coverage_not_with_fidelis",
+          "primary_coverage_payor",
+          "recertification_start_date",
+          "recertification_end_date",
+          "coverage_end_date",
+          "recertification_source",
+          "enrollment_date",
+          "corrupt_record",
+          "batch_id",
+          "feed_name",
+          "ingest_ts",
+          "ingest_year",
+          "ingest_month",
+          "ingest_day"
+        ],
+        "schema": [
+          {
+            "name": "vbp_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "medicaid_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_first_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_last_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_dob",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_age",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_sex",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_language",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_race",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "member_address_line_1",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_address_line_2",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "member_city",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_state",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_zip_code",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_phone_number",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_email",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_phone_number",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_email",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "tin",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "group_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_npi",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ep_assignment_flag",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "last_awv_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "in_care_management_with_fidelis",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "harp_eligible",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_homes_enrolled",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_home_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_home_start_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_homes_plus_eligible",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "high_need_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "pcp_assignment_type",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "primary_coverage_not_with_fidelis",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "primary_coverage_payor",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_start_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_end_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "coverage_end_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_source",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "enrollment_date",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          }
+        ],
+        "db_schema": "ops_lg_enroll",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "table_name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
+        "data_src_id": 1321,
+        "source_type": "Relational",
+        "catalog": "",
+        "catalog_name": ""
+      }
+    },
+    "targets": {
+      "member": {
+        "name": "member",
+        "fields": [
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "first_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "last_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "middle_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "suffix",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "date_of_birth",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "gender",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "race",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "ethnicity",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "language",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "location",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "care_management_program",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "last_contact",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "dual_status_code",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "death_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_creation_date",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "secure_id",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "dnc",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "guardian_first_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "guardian_last_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "guardian_phone_number",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "guardian_email",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id_type",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "first_name",
+            "last_name",
+            "middle_name",
+            "suffix",
+            "date_of_birth",
+            "gender",
+            "race",
+            "ethnicity",
+            "language",
+            "location",
+            "care_management_program",
+            "last_contact",
+            "dual_status_code",
+            "death_date",
+            "dnc",
+            "guardian_first_name",
+            "guardian_last_name",
+            "guardian_phone_number",
+            "guardian_email",
+            "source_system_id_type",
+            "member_payor"
+          ]
+        },
+        "table_name": "member",
+        "data_src_id": 1275,
+        "target_type": "Relational",
+        "process_deletes": false,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_emails": {
+        "name": "member_emails",
+        "fields": [
+          {
+            "name": "email_type",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "email_address",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "can_contact",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "email_type",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "email_address",
+            "can_contact",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_emails",
+        "data_src_id": 1277,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_phones": {
+        "name": "member_phones",
+        "fields": [
+          {
+            "name": "phone_type",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "phone_number",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "country_code",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "can_contact",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "phone_type",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "phone_number",
+            "country_code",
+            "can_contact",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_phones",
+        "data_src_id": 1280,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_practice": {
+        "name": "member_practice",
+        "fields": [
+          {
+            "name": "member_group",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "tin",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "ccn",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "ccn_type",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "tin_market",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "tin_submarket",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "pay_to_zip",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "lob",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "practice_start_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "practice_end_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "member_group",
+          "tin",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "ccn",
+            "ccn_type",
+            "tin_market",
+            "tin_submarket",
+            "pay_to_zip",
+            "lob",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_practice",
+        "data_src_id": 1281,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_provider": {
+        "name": "member_provider",
+        "fields": [
+          {
+            "name": "pcp_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "pcp_npi",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "pay_to_zip",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "lob",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "provider_start_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "provider_end_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "pcp_npi",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "member_payor",
+            "pcp_name",
+            "pay_to_zip",
+            "lob"
+          ]
+        },
+        "table_name": "member_provider",
+        "data_src_id": 1282,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_addresses": {
+        "name": "member_addresses",
+        "fields": [
+          {
+            "name": "address_type",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "address1",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "address2",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "city",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "zip",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "region",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "can_contact",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "county",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "county_ssa",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "county_fips",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "zip4",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_zip4",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "address_type",
+          "source_system_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "address1",
+            "address2",
+            "city",
+            "state",
+            "zip",
+            "region",
+            "can_contact",
+            "county",
+            "county_ssa",
+            "county_fips",
+            "zip4",
+            "is_zip4",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_addresses",
+        "data_src_id": 1272,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_insurance": {
+        "name": "member_insurance",
+        "fields": [
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "insurance_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "insurance_type",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "source_system_id",
+          "insurance_id",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "insurance_type",
+            "member_payor"
+          ]
+        },
+        "table_name": "member_insurance",
+        "data_src_id": 1279,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_source_system_id": {
+        "name": "member_source_system_id",
+        "fields": [
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "source_id_value",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "source_id_type",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "source_system_id",
+          "source_id_value",
+          "source_id_type",
+          "source_system"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "member_payor"
+          ]
+        },
+        "table_name": "member_source_system_id",
+        "data_src_id": 1284,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      },
+      "member_enrollment_segments": {
+        "name": "member_enrollment_segments",
+        "fields": [
+          {
+            "name": "member_plan",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "add_reason",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "control_number",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "control_number_pbp",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "lob",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "enrollment_start_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "enrollment_end_date",
+            "type": "Date",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system_id",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "feed_name",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "member_payor",
+            "type": "String",
+            "is_pk": true,
+            "nullable": false
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "is_pk": false,
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "Integer",
+            "is_pk": false,
+            "nullable": true
+          }
+        ],
+        "schema": "ops_lg_enroll",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "merge_keys": [
+          "member_plan",
+          "source_system_id",
+          "source_system",
+          "member_payor"
+        ],
+        "scd_config": {
+          "scd_type_1_columns": [
+            "add_reason",
+            "control_number",
+            "control_number_pbp",
+            "lob"
+          ]
+        },
+        "table_name": "member_enrollment_segments",
+        "data_src_id": 1278,
+        "target_type": "Relational",
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete"
+        },
+        "process_deletes": true,
+        "catalog": "",
+        "catalog_name": ""
+      }
+    },
+    "version": "1.0.0",
+    "parameters": [],
+    "connections": {
+      "localpostgres": {
+        "name": "localpostgres",
+        "connection_name": "postgres",
+        "connection_type": "PostgreSQL",
+        "connection_config_id": 305,
+        "database": "bighammer_db",
+        "schema": "ops_lg_enroll",
+        "source_type": "postgres",
+        "secret_name": "bh-postgres-localpostgres",
+        "host": "catalog-db",
+        "port": "5432"
+      }
+    },
+    "description": "Requirement Pipeline",
+    "engine_type": "pyspark",
+    "target_prep": {
+      "member": "member_rename",
+      "member_emails": "member_emails_rename",
+      "member_phones": "member_phones_rename",
+      "member_practice": "member_practice_rename",
+      "member_provider": "member_provider_rename",
+      "member_addresses": "member_addresses_rename",
+      "member_insurance": "member_insurance_rename",
+      "member_source_system_id": "member_source_system_id_rename",
+      "member_enrollment_segments": "member_enrollment_segments_rename"
+    },
+    "batch_control": {
+      "stages": [
+        "silver_raw"
+      ],
+      "enabled": true,
+      "storage": {
+        "namespace": {
+          "schema": "control",
+          "catalog": "cinqdev"
+        },
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        }
+      },
+      "feed_name": "excelingestionenrollmenttestv1",
+      "seed_stage_rows": true,
+      "require_input_acceptance": true,
+      "stage_to_transformations": {
+        "silver_raw": [
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_MaxBatchExpr",
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_IngestFilter",
+          "filter_nursing_home",
+          "sort_for_dedup",
+          "dedup_members",
+          "member_name_parser",
+          "guardian_name_parser",
+          "address_parser_step",
+          "member_rename",
+          "member_addresses_rename",
+          "filter_phones",
+          "member_phones_rename",
+          "filter_emails",
+          "member_emails_rename",
+          "member_enrollment_segments_rename",
+          "member_provider_rename",
+          "member_practice_rename",
+          "member_source_system_id_rename",
+          "member_insurance_rename",
+          "member_final",
+          "member",
+          "member_addresses_final",
+          "member_addresses",
+          "member_phones_final",
+          "member_phones",
+          "member_emails_final",
+          "member_emails",
+          "member_enrollment_segments_final",
+          "member_enrollment_segments",
+          "member_provider_final",
+          "member_provider",
+          "member_practice_final",
+          "member_practice",
+          "member_source_system_id_final",
+          "member_source_system_id",
+          "member_insurance_final",
+          "member_insurance"
+        ]
+      },
+      "auto_accept_input_on_batch_init": true
+    },
+    "transformations": [
+      {
+        "name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
+        "schema": [
+          {
+            "name": "vbp_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "medicaid_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_first_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_last_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_dob",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_age",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_sex",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_language",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_race",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "member_address_line_1",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_address_line_2",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "member_city",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_state",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_zip_code",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_phone_number",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_email",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_phone_number",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "guardian_email",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "tin",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "group_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_npi",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "provider_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ep_assignment_flag",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "last_awv_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "in_care_management_with_fidelis",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "harp_eligible",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_homes_enrolled",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_home_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_home_start_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "health_homes_plus_eligible",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "high_need_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "pcp_assignment_type",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "member_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "primary_coverage_not_with_fidelis",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "primary_coverage_payor",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_start_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_end_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "coverage_end_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recertification_source",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "enrollment_date",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          }
+        ],
+        "source": {
+          "$ref": "#/sources/safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026"
+        },
+        "dependent_on": [],
+        "read_options": {},
+        "rename_columns": {
+          "tin": "tin_src_1",
+          "vbp_id": "vbp_id_src_1",
+          "product": "product_src_1",
+          "batch_id": "batch_id_src_1",
+          "feed_name": "feed_name_src_1",
+          "ingest_ts": "ingest_ts_src_1",
+          "member_id": "member_id_src_1",
+          "group_name": "group_name_src_1",
+          "ingest_day": "ingest_day_src_1",
+          "member_age": "member_age_src_1",
+          "member_dob": "member_dob_src_1",
+          "member_sex": "member_sex_src_1",
+          "ingest_year": "ingest_year_src_1",
+          "medicaid_id": "medicaid_id_src_1",
+          "member_city": "member_city_src_1",
+          "member_race": "member_race_src_1",
+          "provider_id": "provider_id_src_1",
+          "ingest_month": "ingest_month_src_1",
+          "member_email": "member_email_src_1",
+          "member_state": "member_state_src_1",
+          "provider_npi": "provider_npi_src_1",
+          "guardian_name": "guardian_name_src_1",
+          "harp_eligible": "harp_eligible_src_1",
+          "last_awv_date": "last_awv_date_src_1",
+          "member_status": "member_status_src_1",
+          "provider_name": "provider_name_src_1",
+          "corrupt_record": "corrupt_record_src_1",
+          "guardian_email": "guardian_email_src_1",
+          "enrollment_date": "enrollment_date_src_1",
+          "member_language": "member_language_src_1",
+          "member_zip_code": "member_zip_code_src_1",
+          "high_need_status": "high_need_status_src_1",
+          "member_last_name": "member_last_name_src_1",
+          "coverage_end_date": "coverage_end_date_src_1",
+          "member_first_name": "member_first_name_src_1",
+          "ep_assignment_flag": "ep_assignment_flag_src_1",
+          "health_home_status": "health_home_status_src_1",
+          "member_phone_number": "member_phone_number_src_1",
+          "pcp_assignment_type": "pcp_assignment_type_src_1",
+          "guardian_phone_number": "guardian_phone_number_src_1",
+          "health_homes_enrolled": "health_homes_enrolled_src_1",
+          "member_address_line_1": "member_address_line_1_src_1",
+          "member_address_line_2": "member_address_line_2_src_1",
+          "health_home_start_date": "health_home_start_date_src_1",
+          "primary_coverage_payor": "primary_coverage_payor_src_1",
+          "recertification_source": "recertification_source_src_1",
+          "recertification_end_date": "recertification_end_date_src_1",
+          "health_homes_plus_eligible": "health_homes_plus_eligible_src_1",
+          "recertification_start_date": "recertification_start_date_src_1",
+          "in_care_management_with_fidelis": "in_care_management_with_fidelis_src_1",
+          "primary_coverage_not_with_fidelis": "primary_coverage_not_with_fidelis_src_1"
+        },
+        "transformation": "Reader"
+      },
+      {
+        "name": "member",
+        "target": {
+          "$ref": "#/targets/member"
+        },
+        "dependent_on": [
+          "member_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_addresses",
+        "target": {
+          "$ref": "#/targets/member_addresses"
+        },
+        "dependent_on": [
+          "member_addresses_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_phones",
+        "target": {
+          "$ref": "#/targets/member_phones"
+        },
+        "dependent_on": [
+          "member_phones_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_emails",
+        "target": {
+          "$ref": "#/targets/member_emails"
+        },
+        "dependent_on": [
+          "member_emails_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_enrollment_segments",
+        "target": {
+          "$ref": "#/targets/member_enrollment_segments"
+        },
+        "dependent_on": [
+          "member_enrollment_segments_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_provider",
+        "target": {
+          "$ref": "#/targets/member_provider"
+        },
+        "dependent_on": [
+          "member_provider_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_practice",
+        "target": {
+          "$ref": "#/targets/member_practice"
+        },
+        "dependent_on": [
+          "member_practice_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_source_system_id",
+        "target": {
+          "$ref": "#/targets/member_source_system_id"
+        },
+        "dependent_on": [
+          "member_source_system_id_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_insurance",
+        "target": {
+          "$ref": "#/targets/member_insurance"
+        },
+        "dependent_on": [
+          "member_insurance_final"
+        ],
+        "write_options": {
+          "mode": "merge",
+          "writeMethod": "direct",
+          "createDisposition": "CREATE_IF_NEEDED"
+        },
+        "transformation": "Writer"
+      },
+      {
+        "name": "member_final",
+        "dependent_on": [
+          "member_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "ethnicity",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "care_management_program",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "dual_status_code",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "death_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "secure_id",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "source_system_id",
+          "first_name",
+          "last_name",
+          "middle_name",
+          "suffix",
+          "date_of_birth",
+          "gender",
+          "race",
+          "ethnicity",
+          "language",
+          "location",
+          "care_management_program",
+          "last_contact",
+          "dual_status_code",
+          "death_date",
+          "record_creation_date",
+          "secure_id",
+          "dnc",
+          "guardian_first_name",
+          "guardian_last_name",
+          "guardian_phone_number",
+          "guardian_email",
+          "is_active",
+          "record_hash",
+          "source_system_id_type",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_addresses_final",
+        "dependent_on": [
+          "member_addresses_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "county",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "county_ssa",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "county_fips",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "address_type",
+          "address1",
+          "address2",
+          "city",
+          "state",
+          "zip",
+          "region",
+          "can_contact",
+          "county",
+          "county_ssa",
+          "county_fips",
+          "zip4",
+          "is_zip4",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_phones_final",
+        "dependent_on": [
+          "member_phones_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "phone_type",
+          "phone_number",
+          "country_code",
+          "can_contact",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_emails_final",
+        "dependent_on": [
+          "member_emails_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "email_type",
+          "source_system_id",
+          "email_address",
+          "can_contact",
+          "is_active",
+          "record_hash",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_enrollment_segments_final",
+        "dependent_on": [
+          "member_enrollment_segments_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "add_reason",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "enrollment_start_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "enrollment_end_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "member_plan",
+          "add_reason",
+          "control_number",
+          "control_number_pbp",
+          "lob",
+          "enrollment_start_date",
+          "enrollment_end_date",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_provider_final",
+        "dependent_on": [
+          "member_provider_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "pay_to_zip",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "provider_start_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "provider_end_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "pcp_name",
+          "pcp_npi",
+          "pay_to_zip",
+          "lob",
+          "provider_start_date",
+          "provider_end_date",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_practice_final",
+        "dependent_on": [
+          "member_practice_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "ccn",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "ccn_type",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "pay_to_zip",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "practice_start_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "practice_end_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "member_group",
+          "tin",
+          "ccn",
+          "ccn_type",
+          "tin_market",
+          "tin_submarket",
+          "pay_to_zip",
+          "lob",
+          "practice_start_date",
+          "practice_end_date",
+          "is_active",
+          "record_hash",
+          "source_system_id",
+          "member_payor",
+          "feed_name",
+          "source_system",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_source_system_id_final",
+        "dependent_on": [
+          "member_source_system_id_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "source_system_id",
+          "source_id_value",
+          "source_id_type",
+          "is_active",
+          "record_hash",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_insurance_final",
+        "dependent_on": [
+          "member_insurance_rename"
+        ],
+        "derived_fields": [
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          }
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "source_system_id",
+          "insurance_id",
+          "insurance_type",
+          "is_active",
+          "record_hash",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "created_at",
+          "updated_by",
+          "updated_at",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_MaxBatchExpr",
+        "dependent_on": [
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026"
+        ],
+        "derived_fields": [
+          {
+            "name": "max_batch_id",
+            "expression": "max(batch_id_src_1) OVER ()"
+          }
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_IngestFilter",
+        "condition": "batch_id_src_1 = max_batch_id AND (corrupt_record_src_1 IS NULL OR corrupt_record_src_1 = '')",
+        "dependent_on": [
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_MaxBatchExpr"
+        ],
+        "transformation": "Filter"
+      },
+      {
+        "name": "filter_nursing_home",
+        "condition": "UPPER(TRIM(product_src_1)) NOT IN ('NURSING HOME')",
+        "dependent_on": [
+          "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026_IngestFilter"
+        ],
+        "transformation": "Filter"
+      },
+      {
+        "name": "sort_for_dedup",
+        "dependent_on": [
+          "filter_nursing_home"
+        ],
+        "sort_columns": [
+          {
+            "order": "asc",
+            "column": "vbp_id_src_1"
+          },
+          {
+            "order": "asc",
+            "column": "member_id_src_1"
+          },
+          {
+            "order": "asc",
+            "column": "member_dob_src_1"
+          },
+          {
+            "order": "desc",
+            "column": "ingest_ts_src_1"
+          }
+        ],
+        "transformation": "Sorter"
+      },
+      {
+        "keep": "first",
+        "name": "dedup_members",
+        "dedup_by": [
+          "vbp_id_src_1",
+          "member_id_src_1",
+          "member_dob_src_1"
+        ],
+        "order_by": [
+          {
+            "order": "desc",
+            "column": "ingest_ts_src_1"
+          }
+        ],
+        "dependent_on": [
+          "sort_for_dedup"
+        ],
+        "transformation": "Deduplicator"
+      },
+      {
+        "name": "member_name_parser",
+        "dependent_on": [
+          "dedup_members"
+        ],
+        "derived_fields": [
+          {
+            "parameters": {
+              "input_fields": [
+                "member_first_name_src_1",
+                "member_last_name_src_1"
+              ],
+              "output_fields": [
+                "_unused_title",
+                "parsed_member_first_name",
+                "parsed_member_middle_name",
+                "parsed_member_last_name",
+                "parsed_member_suffix",
+                "_unused_nickname"
+              ]
+            },
+            "function_name": "name_parser"
+          }
+        ],
+        "transformation": "Mapper"
+      },
+      {
+        "name": "guardian_name_parser",
+        "dependent_on": [
+          "member_name_parser"
+        ],
+        "derived_fields": [
+          {
+            "parameters": {
+              "input_fields": [
+                "guardian_name_src_1"
+              ],
+              "output_fields": [
+                "_unused_gtitle",
+                "parsed_guardian_first_name",
+                "parsed_guardian_middle_name",
+                "parsed_guardian_last_name",
+                "parsed_guardian_suffix",
+                "_unused_gnickname"
+              ]
+            },
+            "function_name": "name_parser"
+          }
+        ],
+        "transformation": "Mapper"
+      },
+      {
+        "name": "address_parser_step",
+        "dependent_on": [
+          "guardian_name_parser"
+        ],
+        "derived_fields": [
+          {
+            "parameters": {
+              "input_fields": [
+                "member_address_line_1_src_1",
+                "member_address_line_2_src_1",
+                "member_city_src_1",
+                "member_state_src_1",
+                "member_zip_code_src_1"
+              ],
+              "output_fields": [
+                "parsed_address_number",
+                "parsed_street_predir",
+                "parsed_address1",
+                "parsed_street_suffix",
+                "parsed_street_postdir",
+                "parsed_unit_type",
+                "parsed_unit_number",
+                "parsed_city",
+                "parsed_state",
+                "parsed_zip5",
+                "parsed_zip4",
+                "parsed_zip_code",
+                "parsed_line1",
+                "parsed_line2",
+                "parsed_address_type"
+              ]
+            },
+            "function_name": "address_parser"
+          }
+        ],
+        "transformation": "Mapper"
+      },
+      {
+        "name": "member_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "first_name",
+            "expression": "UPPER(parsed_member_first_name)"
+          },
+          {
+            "name": "last_name",
+            "expression": "UPPER(parsed_member_last_name)"
+          },
+          {
+            "name": "middle_name",
+            "expression": "UPPER(parsed_member_middle_name)"
+          },
+          {
+            "name": "suffix",
+            "expression": "UPPER(parsed_member_suffix)"
+          },
+          {
+            "name": "date_of_birth",
+            "expression": "CAST(member_dobb_src_1 AS DATE)"
+          },
+          {
+            "name": "gender",
+            "expression": "CASE WHEN UPPER(TRIM(member_sex_src_1)) = 'M' THEN 'MALE' WHEN UPPER(TRIM(member_sex_src_1)) = 'F' THEN 'FEMALE' ELSE NULL END"
+          },
+          {
+            "name": "location",
+            "expression": "CONCAT(TRIM(member_city_src_1), ', ', TRIM(member_state_src_1), ' ', TRIM(member_zip_code_src_1))"
+          },
+          {
+            "name": "last_contact",
+            "expression": "CAST(last_awv_date_src_1 AS TIMESTAMP)"
+          },
+          {
+            "name": "record_creation_date",
+            "expression": "CURRENT_TIMESTAMP()"
+          },
+          {
+            "name": "dnc",
+            "expression": "FALSE"
+          },
+          {
+            "name": "guardian_first_name",
+            "expression": "UPPER(parsed_guardian_first_name)"
+          },
+          {
+            "name": "guardian_last_name",
+            "expression": "UPPER(parsed_guardian_last_name)"
+          },
+          {
+            "name": "source_system_id_type",
+            "expression": "'MEMBERID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id",
+          "member_race_src_1": "race",
+          "guardian_email_src_1": "guardian_email",
+          "member_language_src_1": "language",
+          "guardian_phone_number_src_1": "guardian_phone_number"
+        },
+        "select_columns": [
+          "source_system_id",
+          "first_name",
+          "last_name",
+          "middle_name",
+          "suffix",
+          "date_of_birth",
+          "gender",
+          "race",
+          "language",
+          "location",
+          "last_contact",
+          "record_creation_date",
+          "dnc",
+          "guardian_first_name",
+          "guardian_last_name",
+          "guardian_phone_number",
+          "guardian_email",
+          "source_system_id_type",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_addresses_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "address_type",
+            "expression": "'HOME'"
+          },
+          {
+            "name": "address1",
+            "expression": "UPPER(parsed_address1)"
+          },
+          {
+            "name": "address2",
+            "expression": "UPPER(parsed_line2)"
+          },
+          {
+            "name": "city",
+            "expression": "UPPER(parsed_city)"
+          },
+          {
+            "name": "state",
+            "expression": "UPPER(parsed_state)"
+          },
+          {
+            "name": "zip",
+            "expression": "LEFT(REGEXP_REPLACE(CAST(member_zip_code_src_1 AS STRING), '[^0-9]', ''), 5)"
+          },
+          {
+            "name": "region",
+            "expression": "'NORTHEAST'"
+          },
+          {
+            "name": "can_contact",
+            "expression": "TRUE"
+          },
+          {
+            "name": "zip4",
+            "expression": "CASE WHEN LENGTH(REGEXP_REPLACE(CAST(member_zip_code_src_1 AS STRING), '[^0-9]', '')) >= 9 THEN RIGHT(REGEXP_REPLACE(CAST(member_zip_code_src_1 AS STRING), '[^0-9]', ''), 4) ELSE CAST(NULL AS STRING) END"
+          },
+          {
+            "name": "is_zip4",
+            "expression": "CASE WHEN LENGTH(REGEXP_REPLACE(CAST(member_zip_code_src_1 AS STRING), '[^0-9]', '')) >= 9 THEN 'true' ELSE 'false' END"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "address_type",
+          "address1",
+          "address2",
+          "city",
+          "state",
+          "zip",
+          "region",
+          "can_contact",
+          "zip4",
+          "is_zip4",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "filter_phones",
+        "condition": "member_phone_number_src_1 IS NOT NULL AND TRIM(member_phone_number_src_1) <> '' AND TRIM(member_phone_number_src_1) <> '--'",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "transformation": "Filter"
+      },
+      {
+        "name": "member_phones_rename",
+        "dependent_on": [
+          "filter_phones"
+        ],
+        "derived_fields": [
+          {
+            "name": "phone_type",
+            "expression": "'HOME'"
+          },
+          {
+            "name": "phone_number",
+            "expression": "CASE WHEN LENGTH(REGEXP_REPLACE(member_phone_number_src_1, '[^0-9]', '')) = 11 AND LEFT(REGEXP_REPLACE(member_phone_number_src_1, '[^0-9]', ''), 1) = '1' THEN RIGHT(REGEXP_REPLACE(member_phone_number_src_1, '[^0-9]', ''), 10) ELSE REGEXP_REPLACE(member_phone_number_src_1, '[^0-9]', '') END"
+          },
+          {
+            "name": "country_code",
+            "expression": "'+1'"
+          },
+          {
+            "name": "can_contact",
+            "expression": "TRUE"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "phone_type",
+          "phone_number",
+          "country_code",
+          "can_contact",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "filter_emails",
+        "condition": "member_email_src_1 IS NOT NULL AND TRIM(member_email_src_1) <> '' AND TRIM(member_email_src_1) <> '--'",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "transformation": "Filter"
+      },
+      {
+        "name": "member_emails_rename",
+        "dependent_on": [
+          "filter_emails"
+        ],
+        "derived_fields": [
+          {
+            "name": "email_type",
+            "expression": "'PRIMARY'"
+          },
+          {
+            "name": "email_address",
+            "expression": "LOWER(TRIM(member_email_src_1))"
+          },
+          {
+            "name": "can_contact",
+            "expression": "TRUE"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "email_type",
+          "source_system_id",
+          "email_address",
+          "can_contact",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_enrollment_segments_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "member_plan",
+            "expression": "UPPER(TRIM(product_src_1))"
+          },
+          {
+            "name": "lob",
+            "expression": "'MEDICAID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id",
+          "primary_coverage_payor_src_1": "control_number_pbp",
+          "primary_coverage_not_with_fidelis_src_1": "control_number"
+        },
+        "select_columns": [
+          "member_plan",
+          "control_number",
+          "control_number_pbp",
+          "lob",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_provider_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "pcp_name",
+            "expression": "UPPER(TRIM(provider_name_src_1))"
+          },
+          {
+            "name": "lob",
+            "expression": "'MEDICAID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id",
+          "provider_npi_src_1": "pcp_npi"
+        },
+        "select_columns": [
+          "pcp_name",
+          "pcp_npi",
+          "lob",
+          "source_system_id",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_practice_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "member_group",
+            "expression": "UPPER(TRIM(group_name_src_1))"
+          },
+          {
+            "name": "tin_market",
+            "expression": "'NY'"
+          },
+          {
+            "name": "tin_submarket",
+            "expression": "'DOWNSTATE'"
+          },
+          {
+            "name": "lob",
+            "expression": "'MEDICAID'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "tin_src_1": "tin",
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "member_group",
+          "tin",
+          "tin_market",
+          "tin_submarket",
+          "lob",
+          "source_system_id",
+          "member_payor",
+          "feed_name",
+          "source_system",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_source_system_id_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "source_id_value",
+            "expression": "member_id_src_1"
+          },
+          {
+            "name": "source_id_type",
+            "expression": "'FIDELIS ID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id"
+        },
+        "select_columns": [
+          "source_system_id",
+          "source_id_value",
+          "source_id_type",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "member_insurance_rename",
+        "dependent_on": [
+          "address_parser_step"
+        ],
+        "derived_fields": [
+          {
+            "name": "insurance_type",
+            "expression": "'MEDICAID'"
+          },
+          {
+            "name": "source_system",
+            "expression": "'FIDELIS.NY.DS'"
+          },
+          {
+            "name": "member_payor",
+            "expression": "'FIDELIS'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'ENROLLMENT_PIPELINE'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS INTEGER)"
+          }
+        ],
+        "rename_columns": {
+          "feed_name_src_1": "feed_name",
+          "member_id_src_1": "source_system_id",
+          "medicaid_id_src_1": "insurance_id"
+        },
+        "select_columns": [
+          "source_system_id",
+          "insurance_id",
+          "insurance_type",
+          "feed_name",
+          "source_system",
+          "member_payor",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      }
+    ]
+  },
+  "pipeline_type": null,
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
