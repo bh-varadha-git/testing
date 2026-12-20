@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-20T08:45:46.953310Z",
-  "updated_at": "2026-12-20T15:59:15.981412Z",
+  "updated_at": "2026-12-20T16:26:18.701049Z",
   "created_by": "local@bighammer.ai",
   "updated_by": "local@bighammer.ai",
   "is_deleted": false,
@@ -335,6 +335,7 @@
             "nullable": true
           }
         ],
+        "catalog": "",
         "db_schema": "ops_lg_enroll",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -342,7 +343,6 @@
         "table_name": "safeharbor_CINQDOWNSTATE_Member_Roster_05_07_2026",
         "data_src_id": 1321,
         "source_type": "Relational",
-        "catalog": "",
         "catalog_name": ""
       }
     },
@@ -550,6 +550,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -586,9 +587,8 @@
         "table_name": "member",
         "data_src_id": 1275,
         "target_type": "Relational",
-        "process_deletes": false,
-        "catalog": "",
-        "catalog_name": ""
+        "catalog_name": "",
+        "process_deletes": false
       },
       "member_emails": {
         "name": "member_emails",
@@ -679,6 +679,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -698,13 +699,12 @@
         "table_name": "member_emails",
         "data_src_id": 1277,
         "target_type": "Relational",
+        "catalog_name": "",
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "soft_delete"
         },
-        "process_deletes": true,
-        "catalog": "",
-        "catalog_name": ""
+        "process_deletes": true
       },
       "member_phones": {
         "name": "member_phones",
@@ -801,6 +801,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -821,13 +822,12 @@
         "table_name": "member_phones",
         "data_src_id": 1280,
         "target_type": "Relational",
+        "catalog_name": "",
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "soft_delete"
         },
-        "process_deletes": true,
-        "catalog": "",
-        "catalog_name": ""
+        "process_deletes": true
       },
       "member_practice": {
         "name": "member_practice",
@@ -960,6 +960,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -984,13 +985,12 @@
         "table_name": "member_practice",
         "data_src_id": 1281,
         "target_type": "Relational",
+        "catalog_name": "",
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "soft_delete"
         },
-        "process_deletes": true,
-        "catalog": "",
-        "catalog_name": ""
+        "process_deletes": true
       },
       "member_provider": {
         "name": "member_provider",
@@ -1099,6 +1099,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -1119,13 +1120,12 @@
         "table_name": "member_provider",
         "data_src_id": 1282,
         "target_type": "Relational",
+        "catalog_name": "",
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "soft_delete"
         },
-        "process_deletes": true,
-        "catalog": "",
-        "catalog_name": ""
+        "process_deletes": true
       },
       "member_addresses": {
         "name": "member_addresses",
@@ -1276,6 +1276,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -1305,13 +1306,12 @@
         "table_name": "member_addresses",
         "data_src_id": 1272,
         "target_type": "Relational",
+        "catalog_name": "",
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "soft_delete"
         },
-        "process_deletes": true,
-        "catalog": "",
-        "catalog_name": ""
+        "process_deletes": true
       },
       "member_insurance": {
         "name": "member_insurance",
@@ -1396,6 +1396,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -1414,13 +1415,12 @@
         "table_name": "member_insurance",
         "data_src_id": 1279,
         "target_type": "Relational",
+        "catalog_name": "",
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "soft_delete"
         },
-        "process_deletes": true,
-        "catalog": "",
-        "catalog_name": ""
+        "process_deletes": true
       },
       "member_source_system_id": {
         "name": "member_source_system_id",
@@ -1505,6 +1505,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -1523,13 +1524,12 @@
         "table_name": "member_source_system_id",
         "data_src_id": 1284,
         "target_type": "Relational",
+        "catalog_name": "",
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "soft_delete"
         },
-        "process_deletes": true,
-        "catalog": "",
-        "catalog_name": ""
+        "process_deletes": true
       },
       "member_enrollment_segments": {
         "name": "member_enrollment_segments",
@@ -1644,6 +1644,7 @@
           }
         ],
         "schema": "ops_lg_enroll",
+        "catalog": "",
         "load_mode": "merge",
         "connection": {
           "$ref": "#/connections/localpostgres"
@@ -1665,29 +1666,28 @@
         "table_name": "member_enrollment_segments",
         "data_src_id": 1278,
         "target_type": "Relational",
+        "catalog_name": "",
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "soft_delete"
         },
-        "process_deletes": true,
-        "catalog": "",
-        "catalog_name": ""
+        "process_deletes": true
       }
     },
     "version": "1.0.0",
     "parameters": [],
     "connections": {
       "localpostgres": {
+        "host": "catalog-db",
         "name": "localpostgres",
+        "port": "5432",
+        "schema": "ops_lg_enroll",
+        "database": "bighammer_db",
+        "secret_name": "bh-postgres-localpostgres",
+        "source_type": "postgres",
         "connection_name": "postgres",
         "connection_type": "PostgreSQL",
-        "connection_config_id": 305,
-        "database": "bighammer_db",
-        "schema": "ops_lg_enroll",
-        "source_type": "postgres",
-        "secret_name": "bh-postgres-localpostgres",
-        "host": "catalog-db",
-        "port": "5432"
+        "connection_config_id": 305
       }
     },
     "description": "Requirement Pipeline",
@@ -2902,7 +2902,7 @@
           },
           {
             "name": "date_of_birth",
-            "expression": "CAST(member_dobb_src_1 AS DATE)"
+            "expression": "CAST(member_dob_src_1 AS DATE)"
           },
           {
             "name": "gender",
