@@ -189,16 +189,16 @@
       },
       {
         "name": "project_legacy_name",
-        "transformation": "Expression",
         "dependent_on": [
           "rename_customer"
         ],
         "select_columns": [
           "order_id",
-          "customer_id",
+          "cust_id",
           "order_total",
           "batch_id"
-        ]
+        ],
+        "transformation": "Expression"
       },
       {
         "name": "tgt_write",
