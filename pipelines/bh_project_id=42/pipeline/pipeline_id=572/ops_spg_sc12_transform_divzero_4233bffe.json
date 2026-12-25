@@ -1,0 +1,206 @@
+{
+  "created_at": "2026-12-25T14:25:07.198307Z",
+  "updated_at": "2026-12-25T14:27:18.410538Z",
+  "created_by": "local@bighammer.ai",
+  "updated_by": "local@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 572,
+  "pipeline_name": "ops_spg_sc12_transform_divzero_4233bffe",
+  "pipeline_key": "ops_spg_sc12_transform_divzero_4233bffe",
+  "bh_project_id": 42,
+  "notes": null,
+  "tags": {
+    "ops_data_rca": true
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": null,
+  "bh_github_username": null,
+  "pipeline_json": {
+    "name": "ops_spg_sc12_transform_divzero_4233bffe",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "description": "Ops Spark PG sc12_transform_divzero",
+    "connections": {
+      "ops_spg_pg": {
+        "name": "localpostgres",
+        "connection_name": "postgres",
+        "connection_type": "PostgreSQL",
+        "connection_config_id": 305,
+        "database": "bighammer_db",
+        "schema": "ops_spg_sc12_4233bffe",
+        "source_type": "postgres",
+        "secret_name": "bh-postgres-localpostgres",
+        "host": "catalog-db",
+        "port": "5432"
+      }
+    },
+    "sources": {
+      "src_entity": {
+        "name": "src_entity",
+        "source_type": "Relational",
+        "table_name": "src_order_items",
+        "catalog": "",
+        "catalog_name": "",
+        "connection": {
+          "$ref": "#/connections/ops_spg_pg"
+        }
+      }
+    },
+    "targets": {
+      "tgt_entity": {
+        "name": "tgt_entity",
+        "target_type": "Relational",
+        "table_name": "tgt_margin_summary",
+        "catalog": "",
+        "catalog_name": "",
+        "load_mode": "append",
+        "merge_keys": [
+          "item_id"
+        ],
+        "connection": {
+          "$ref": "#/connections/ops_spg_pg"
+        }
+      }
+    },
+    "transformations": [
+      {
+        "name": "src_read",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/src_entity"
+        }
+      },
+      {
+        "name": "derive_unit_price",
+        "dependent_on": [
+          "src_read"
+        ],
+        "derived_fields": [
+          {
+            "name": "unit_price",
+            "expression": "CASE WHEN `qty` IS NULL OR `qty` = 0 THEN 0.0 ELSE `total_amount` / `qty` END"
+          }
+        ],
+        "select_columns": [
+          "item_id",
+          "order_id",
+          "unit_price",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "tgt_write",
+        "transformation": "Writer",
+        "dependent_on": [
+          "derive_unit_price"
+        ],
+        "target": {
+          "$ref": "#/targets/tgt_entity"
+        }
+      }
+    ]
+  },
+  "draft_pipeline_json": {
+    "name": "ops_spg_sc12_transform_divzero_4233bffe",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "description": "Ops Spark PG sc12_transform_divzero",
+    "connections": {
+      "ops_spg_pg": {
+        "name": "localpostgres",
+        "connection_name": "postgres",
+        "connection_type": "PostgreSQL",
+        "connection_config_id": 305,
+        "database": "bighammer_db",
+        "schema": "ops_spg_sc12_4233bffe",
+        "source_type": "postgres",
+        "secret_name": "bh-postgres-localpostgres",
+        "host": "catalog-db",
+        "port": "5432"
+      }
+    },
+    "sources": {
+      "src_entity": {
+        "name": "src_entity",
+        "source_type": "Relational",
+        "table_name": "src_order_items",
+        "catalog": "",
+        "catalog_name": "",
+        "connection": {
+          "$ref": "#/connections/ops_spg_pg"
+        }
+      }
+    },
+    "targets": {
+      "tgt_entity": {
+        "name": "tgt_entity",
+        "target_type": "Relational",
+        "table_name": "tgt_margin_summary",
+        "catalog": "",
+        "catalog_name": "",
+        "load_mode": "append",
+        "merge_keys": [
+          "item_id"
+        ],
+        "connection": {
+          "$ref": "#/connections/ops_spg_pg"
+        }
+      }
+    },
+    "transformations": [
+      {
+        "name": "src_read",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/src_entity"
+        }
+      },
+      {
+        "name": "derive_unit_price",
+        "transformation": "Expression",
+        "dependent_on": [
+          "src_read"
+        ],
+        "derived_fields": [
+          {
+            "name": "unit_price",
+            "expression": "CASE WHEN `qty` = 0 THEN raise_error('DIVIDE_BY_ZERO') ELSE `total_amount` / `qty` END"
+          }
+        ],
+        "select_columns": [
+          "item_id",
+          "order_id",
+          "unit_price",
+          "batch_id"
+        ]
+      },
+      {
+        "name": "tgt_write",
+        "transformation": "Writer",
+        "dependent_on": [
+          "derive_unit_price"
+        ],
+        "target": {
+          "$ref": "#/targets/tgt_entity"
+        }
+      }
+    ]
+  },
+  "pipeline_type": null,
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_template": null,
+  "spark_plain_warnings": null,
+  "dependency_warnings": null,
+  "pipeline_parameters": []
+}
