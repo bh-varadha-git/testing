@@ -1,0 +1,194 @@
+{
+  "created_at": "2026-12-26T09:15:03.320789Z",
+  "updated_at": "2026-12-26T09:17:16.699900Z",
+  "created_by": "local@bighammer.ai",
+  "updated_by": "local@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 587,
+  "pipeline_name": "ops_spg_sc17_unresolved_column_92348aaf",
+  "pipeline_key": "ops_spg_sc17_unresolved_column_92348aaf",
+  "bh_project_id": 42,
+  "notes": null,
+  "tags": {
+    "ops_data_rca": true
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": null,
+  "bh_github_username": null,
+  "pipeline_json": {
+    "name": "ops_spg_sc17_unresolved_column_92348aaf",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "description": "Ops Spark PG sc17_unresolved_column",
+    "connections": {
+      "ops_spg_pg": {
+        "name": "localpostgres",
+        "connection_name": "postgres",
+        "connection_type": "PostgreSQL",
+        "connection_config_id": 305,
+        "database": "bighammer_db",
+        "schema": "ops_spg_sc17_92348aaf",
+        "source_type": "postgres",
+        "secret_name": "bh-postgres-localpostgres",
+        "host": "catalog-db",
+        "port": "5432"
+      }
+    },
+    "sources": {
+      "orders_src": {
+        "name": "orders_src",
+        "source_type": "Relational",
+        "table_name": "src_orders",
+        "catalog": "",
+        "catalog_name": "",
+        "connection": {
+          "$ref": "#/connections/ops_spg_pg"
+        }
+      }
+    },
+    "targets": {
+      "tgt_entity": {
+        "name": "tgt_entity",
+        "target_type": "Relational",
+        "table_name": "tgt_orders",
+        "catalog": "",
+        "catalog_name": "",
+        "load_mode": "append",
+        "merge_keys": [
+          "order_id"
+        ],
+        "connection": {
+          "$ref": "#/connections/ops_spg_pg"
+        }
+      }
+    },
+    "transformations": [
+      {
+        "name": "orders_read",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/orders_src"
+        }
+      },
+      {
+        "name": "project_typo",
+        "dependent_on": [
+          "orders_read"
+        ],
+        "select_columns": [
+          "order_id",
+          "customer_id",
+          "order_total",
+          "batch_id"
+        ],
+        "transformation": "Expression"
+      },
+      {
+        "name": "tgt_write",
+        "transformation": "Writer",
+        "dependent_on": [
+          "project_typo"
+        ],
+        "target": {
+          "$ref": "#/targets/tgt_entity"
+        }
+      }
+    ]
+  },
+  "draft_pipeline_json": {
+    "name": "ops_spg_sc17_unresolved_column_92348aaf",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "description": "Ops Spark PG sc17_unresolved_column",
+    "connections": {
+      "ops_spg_pg": {
+        "name": "localpostgres",
+        "connection_name": "postgres",
+        "connection_type": "PostgreSQL",
+        "connection_config_id": 305,
+        "database": "bighammer_db",
+        "schema": "ops_spg_sc17_92348aaf",
+        "source_type": "postgres",
+        "secret_name": "bh-postgres-localpostgres",
+        "host": "catalog-db",
+        "port": "5432"
+      }
+    },
+    "sources": {
+      "orders_src": {
+        "name": "orders_src",
+        "source_type": "Relational",
+        "table_name": "src_orders",
+        "catalog": "",
+        "catalog_name": "",
+        "connection": {
+          "$ref": "#/connections/ops_spg_pg"
+        }
+      }
+    },
+    "targets": {
+      "tgt_entity": {
+        "name": "tgt_entity",
+        "target_type": "Relational",
+        "table_name": "tgt_orders",
+        "catalog": "",
+        "catalog_name": "",
+        "load_mode": "append",
+        "merge_keys": [
+          "order_id"
+        ],
+        "connection": {
+          "$ref": "#/connections/ops_spg_pg"
+        }
+      }
+    },
+    "transformations": [
+      {
+        "name": "orders_read",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/orders_src"
+        }
+      },
+      {
+        "name": "project_typo",
+        "transformation": "Expression",
+        "dependent_on": [
+          "orders_read"
+        ],
+        "select_columns": [
+          "order_id",
+          "custmer_id",
+          "order_total",
+          "batch_id"
+        ]
+      },
+      {
+        "name": "tgt_write",
+        "transformation": "Writer",
+        "dependent_on": [
+          "project_typo"
+        ],
+        "target": {
+          "$ref": "#/targets/tgt_entity"
+        }
+      }
+    ]
+  },
+  "pipeline_type": null,
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_template": null,
+  "spark_plain_warnings": null,
+  "dependency_warnings": null,
+  "pipeline_parameters": []
+}
