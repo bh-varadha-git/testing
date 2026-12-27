@@ -1,0 +1,208 @@
+{
+  "created_at": "2026-12-27T04:44:12.011660Z",
+  "updated_at": "2026-12-27T04:44:12.979784Z",
+  "created_by": "local@bighammer.ai",
+  "updated_by": "local@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 828,
+  "pipeline_name": "e2e_edit_H5_registry_ttl_1798346651",
+  "pipeline_key": "e2e_edit_h5_registry_ttl_1798346651",
+  "bh_project_id": 42,
+  "notes": null,
+  "tags": {
+    "pipeline_edit_e2e": true
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": null,
+  "bh_github_username": null,
+  "pipeline_json": {
+    "mode": "ENGINE",
+    "name": "e2e_filter_age",
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [],
+    "connections": {
+      "localpostgres": {
+        "name": "localpostgres",
+        "host": "catalog-db",
+        "port": "5432",
+        "database": "bighammer_db",
+        "schema": "e2e_pipeline_edit",
+        "driver": "org.postgresql.Driver",
+        "connection_type": "PostgreSQL",
+        "connection_config_id": 305,
+        "connection_config_name": "localpostgres",
+        "secret_name": "bh-postgres-localpostgres"
+      }
+    },
+    "sources": {
+      "source_1": {
+        "name": "source_1",
+        "table_name": "filter_age_src",
+        "db_schema": "e2e_pipeline_edit",
+        "source_type": "Relational",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "fields": [
+          "id",
+          "username",
+          "age"
+        ],
+        "schema": [
+          {
+            "name": "id",
+            "type": "decimal",
+            "nullable": true
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "age",
+            "type": "string",
+            "nullable": true
+          }
+        ],
+        "data_src_id": 3880
+      }
+    },
+    "targets": {
+      "destination_1": {
+        "name": "destination_1",
+        "table_name": "filter_age_tgt",
+        "schema": "e2e_pipeline_edit",
+        "target_type": "Relational",
+        "load_mode": "overwrite",
+        "connection": {
+          "$ref": "#/connections/localpostgres"
+        },
+        "fields": [
+          {
+            "name": "id",
+            "type": "Decimal",
+            "nullable": true
+          },
+          {
+            "name": "username",
+            "type": "String",
+            "nullable": true
+          },
+          {
+            "name": "age",
+            "type": "String",
+            "nullable": true
+          }
+        ],
+        "data_src_id": 3879
+      }
+    },
+    "transformations": [
+      {
+        "name": "source_1",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/source_1"
+        },
+        "schema": [
+          {
+            "name": "id",
+            "type": "decimal",
+            "nullable": true
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "age",
+            "type": "string",
+            "nullable": true
+          }
+        ],
+        "rename_columns": {
+          "id": "id_src_1",
+          "age": "age_src_1",
+          "username": "username_src_1"
+        },
+        "read_options": {
+          "dbtable": "filter_age_src"
+        }
+      },
+      {
+        "name": "filter_age",
+        "transformation": "Filter",
+        "dependent_on": [
+          "source_1"
+        ],
+        "condition": "age_src_1 > 10"
+      },
+      {
+        "name": "destination_1_rename",
+        "transformation": "Expression",
+        "dependent_on": [
+          "filter_age"
+        ],
+        "rename_columns": {
+          "id_src_1": "id",
+          "age_src_1": "age",
+          "username_src_1": "username"
+        },
+        "select_columns": [
+          "id",
+          "username",
+          "age"
+        ]
+      },
+      {
+        "name": "destination_1_final",
+        "transformation": "Expression",
+        "dependent_on": [
+          "destination_1_rename"
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "id",
+          "username",
+          "age"
+        ]
+      },
+      {
+        "name": "destination_1",
+        "transformation": "Writer",
+        "dependent_on": [
+          "destination_1_final"
+        ],
+        "target": {
+          "$ref": "#/targets/destination_1"
+        },
+        "load_mode": "overwrite",
+        "mode": "overwrite",
+        "write_options": {
+          "mode": "overwrite",
+          "dbtable": "filter_age_tgt"
+        }
+      }
+    ]
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "requirement",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_template": null,
+  "spark_plain_warnings": null,
+  "dependency_warnings": null,
+  "pipeline_parameters": []
+}
